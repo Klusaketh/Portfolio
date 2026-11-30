@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <!-- Placeholder portrait. Replace with a transparent PNG of yourself (see README). -->
+  <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a2a22"/>
+      <stop offset="1" stop-color="#140d0a"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d1d1f"/>
+      <stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".35"/>
+      <stop offset=".25" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".75" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".25"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-200%" width="200%" height="500%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- shoulders / torso -->
+  <path d="M20 800 C30 655 130 600 215 585 C245 580 258 562 262 535 L338 535 C342 562 355 580 385 585 C470 600 570 655 580 800 Z" fill="url(#shirt)"/>
+  <!-- neck -->
+  <path d="M258 430 L342 430 L340 560 Q300 600 260 560 Z" fill="url(#skin)"/>
+  <!-- head -->
+  <ellipse cx="300" cy="318" rx="122" ry="152" fill="url(#skin)"/>
+  <!-- hair -->
+  <path d="M172 300 C160 190 220 140 300 140 C385 140 445 190 430 300 C420 250 395 215 350 205 C320 230 250 228 215 212 C190 235 178 260 172 300 Z" fill="#0b0807"/>
+  <!-- rim light -->
+  <ellipse cx="300" cy="318" rx="122" ry="152" fill="url(#rim)"/>
+  <path d="M20 800 C30 655 130 600 215 585 C245 580 258 562 262 535 L338 535 C342 562 355 580 385 585 C470 600 570 655 580 800 Z" fill="url(#rim)"/>
+  <!-- tech mask -->
+  <path d="M205 345 C240 335 360 335 395 345 C400 395 370 450 300 462 C230 450 200 395 205 345 Z" fill="#0d0d0f"/>
+  <path d="M205 345 C240 335 360 335 395 345" stroke="#2a2a2e" stroke-width="4" fill="none"/>
+  <g filter="url(#glow)" stroke="#ff2d3d" stroke-width="7" stroke-linecap="round">
+    <line x1="238" y1="378" x2="285" y2="384"/>
+    <line x1="315" y1="384" x2="362" y2="378"/>
+    <line x1="246" y1="404" x2="286" y2="410"/>
+    <line x1="314" y1="410" x2="354" y2="404"/>
+  </g>
+</svg>
