@@ -1,264 +1,38 @@
 <!doctype html>
-<html lang="en" data-palette="ember">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="claude:viewport-fit-sides" content="cover" />
-  <title>Saketh Portfolio</title>
-  <meta name="description" content="Saketh is a creative developer who designs and builds bold, fast websites." />
-  <meta property="og:title" content="Saketh | Creative Developer" />
-  <meta property="og:description" content="Bold, fast websites, designed and built by hand." />
-  <meta name="theme-color" content="#d86a1c" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23d86a1c'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-weight='900' font-size='38' text-anchor='middle' fill='%23fff6ec'%3ES%3C/text%3E%3C/svg%3E" />
-  <script>document.documentElement.classList.add('js');</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <a class="skip" href="#work">Skip to work</a>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="cursor" aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"><span>View</span></div>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>%SITE_TITLE%</title>
+    <meta name="description" content="%SITE_DESCRIPTION%" />
+    <meta name="theme-color" content="%THEME_COLOR%" />
+    <link rel="canonical" href="%SITE_URL%" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
-  <!-- ============ HERO ============ -->
-  <header class="hero" id="top">
-    <nav class="nav" aria-label="Main">
-      <a href="#top" class="logo" aria-label="Saketh, back to top">
-        <span class="logo-mark">S</span>
-        <span class="logo-text">saketh</span>
-      </a>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="%SITE_URL%" />
+    <meta property="og:title" content="%OG_TITLE%" />
+    <meta property="og:description" content="%SITE_DESCRIPTION%" />
+    <meta property="og:image" content="%OG_IMAGE%" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="%OG_TITLE%" />
+    <meta name="twitter:description" content="%SITE_DESCRIPTION%" />
+    <meta name="twitter:image" content="%OG_IMAGE%" />
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#work">Work</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-
-      <div class="nav-right">
-        <div class="palettes" role="group" aria-label="Colour palette">
-          <button class="palette-dot" data-set-palette="ember"   aria-label="Ember palette"></button>
-          <button class="palette-dot" data-set-palette="redline" aria-label="Redline palette"></button>
-          <button class="palette-dot" data-set-palette="meadow"  aria-label="Meadow palette"></button>
-          <button class="palette-dot" data-set-palette="viridia" aria-label="Viridia palette"></button>
-        </div>
-        <a href="#contact" class="pill pill-accent magnetic">Let's Connect</a>
-        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-          <span></span><span></span>
-        </button>
-      </div>
-    </nav>
-
-    <div class="hero-left intro" style="--d:3">
-      <h2 class="eyebrow-title">Give your brand<br />a website it can<br />actually grow into</h2>
-      <p class="muted">
-        I design and build <strong>fast, bold websites</strong> for people who want
-        their work to look as good as it is, from the first sketch to the last pixel.
-      </p>
-      <a href="#about" class="pill pill-dark magnetic">Read more</a>
-    </div>
-
-    <div class="hero-right intro" style="--d:4">
-      <h1 class="hero-role">Creative<br />Developer</h1>
-      <p class="muted">
-        Frontend, motion and UI design.
-        <strong>Available for freelance and full-time work.</strong>
-      </p>
-    </div>
-
-    <!-- Giant word that sits BEHIND the person (one span per letter for the entrance) -->
-    <div class="giant" aria-hidden="true" data-depth="-0.02" data-scroll="0.28">
-      <span style="--i:0">S</span><span style="--i:1">A</span><span style="--i:2">K</span><span style="--i:3">E</span><span style="--i:4">T</span><span style="--i:5">H</span>
-    </div>
-
-    <!-- The person: replace assets/me.svg with a transparent PNG of yourself -->
-    <img class="person" src="assets/me.svg" alt="Portrait of Saketh" data-depth="0.015" data-scroll="0.08" />
-
-    <div class="stats intro" style="--d:6">
-      <div class="glass stat">
-        <span class="stat-label"><i class="dot pulse"></i>Status</span>
-        <span class="stat-num">Open to work</span>
-      </div>
-      <div class="glass stat stat-light">
-        <span class="stat-label"><i class="dot"></i>Focus</span>
-        <span class="stat-num">UI + Web</span>
-      </div>
-    </div>
-
-    <a href="#contact" class="glass partner intro" style="--d:7">
-      <span>Your partner in<br />digital growth</span>
-      <span class="arrow-btn" aria-hidden="true">↗</span>
-      <span class="avatars" aria-hidden="true"><i></i><i></i><i></i></span>
-      <small>Let's build yours</small>
-    </a>
-  </header>
-
-  <!-- ============ MARQUEE ============ -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>UI Design</span><b>✦</b><span>Frontend</span><b>✦</b><span>Motion</span><b>✦</b><span>Branding</span><b>✦</b><span>Landing pages</span><b>✦</b>
-      <span>UI Design</span><b>✦</b><span>Frontend</span><b>✦</b><span>Motion</span><b>✦</b><span>Branding</span><b>✦</b><span>Landing pages</span><b>✦</b>
-    </div>
-  </div>
-
-  <main>
-    <!-- ============ WORK ============ -->
-    <section class="section" id="work">
-      <div class="section-head reveal">
-        <span class="tag"><i class="dot"></i>Selected work</span>
-        <h2 class="section-title">Things I've<br />built lately</h2>
-      </div>
-
-      <div class="work-grid">
-        <article class="work-card reveal" style="--card:#ff7a1a">
-          <a href="#" class="work-link" data-cursor="view" aria-label="Ember Studio case study">
-            <div class="work-thumb">
-              <span class="chip">Sample</span><span class="year">2026</span>
-              <span class="work-word">EMBER</span>
-            </div>
-            <div class="work-meta">
-              <div><h3>Ember Studio</h3><p>Landing page · Design and build</p></div>
-              <span class="arrow-btn" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </article>
-
-        <article class="work-card reveal" style="--card:#e11d2e">
-          <a href="#" class="work-link" data-cursor="view" aria-label="Redline Racing case study">
-            <div class="work-thumb">
-              <span class="chip">Sample</span><span class="year">2026</span>
-              <span class="work-word">REDLINE</span>
-            </div>
-            <div class="work-meta">
-              <div><h3>Redline Racing</h3><p>Brand site · Motion</p></div>
-              <span class="arrow-btn" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </article>
-
-        <article class="work-card reveal" style="--card:#4f9be8">
-          <a href="#" class="work-link" data-cursor="view" aria-label="Meadow case study">
-            <div class="work-thumb">
-              <span class="chip">Sample</span><span class="year">2025</span>
-              <span class="work-word">MEADOW</span>
-            </div>
-            <div class="work-meta">
-              <div><h3>Meadow</h3><p>Campaign microsite</p></div>
-              <span class="arrow-btn" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </article>
-
-        <article class="work-card reveal" style="--card:#2f6b4f">
-          <a href="#" class="work-link" data-cursor="view" aria-label="Viridia Wear case study">
-            <div class="work-thumb">
-              <span class="chip">Sample</span><span class="year">2025</span>
-              <span class="work-word">VIRIDIA</span>
-            </div>
-            <div class="work-meta">
-              <div><h3>Viridia Wear</h3><p>Online store · Frontend</p></div>
-              <span class="arrow-btn" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ SERVICES ============ -->
-    <section class="section" id="services">
-      <div class="section-head reveal">
-        <span class="tag"><i class="dot"></i>Services</span>
-        <h2 class="section-title">What I can<br />do for you</h2>
-      </div>
-
-      <div class="service-list">
-        <a href="#contact" class="service-row reveal">
-          <span class="service-num">01</span>
-          <h3>Web design</h3>
-          <p>Layouts, type and colour systems that make people stop scrolling.</p>
-          <span class="arrow-btn" aria-hidden="true">↗</span>
-        </a>
-        <a href="#contact" class="service-row reveal">
-          <span class="service-num">02</span>
-          <h3>Frontend development</h3>
-          <p>Fast, responsive, accessible sites in HTML, CSS, JavaScript and React.</p>
-          <span class="arrow-btn" aria-hidden="true">↗</span>
-        </a>
-        <a href="#contact" class="service-row reveal">
-          <span class="service-num">03</span>
-          <h3>Motion and interaction</h3>
-          <p>Scroll effects, parallax and small details that make a site feel alive.</p>
-          <span class="arrow-btn" aria-hidden="true">↗</span>
-        </a>
-      </div>
-
-      <ol class="process reveal" aria-label="How a project runs">
-        <li><b>Discover</b><span>A short call about your goals, audience and the feeling you want.</span></li>
-        <li><b>Design</b><span>A first screen in your colours, then the rest of the pages in Figma.</span></li>
-        <li><b>Build</b><span>Hand-written code, tested on phones, tablets and big screens.</span></li>
-        <li><b>Launch</b><span>Live on your domain, fast to load, easy for you to update.</span></li>
-      </ol>
-    </section>
-
-    <!-- ============ ABOUT ============ -->
-    <section class="section about" id="about">
-      <figure class="about-card reveal">
-        <span class="about-initial" aria-hidden="true">S</span>
-        <img src="assets/me.svg" alt="" />
-        <figcaption><i class="dot pulse"></i>Available for new projects</figcaption>
-      </figure>
-      <div class="about-body reveal">
-        <span class="tag"><i class="dot"></i>About</span>
-        <h2 class="section-title">Hi, I'm Saketh.</h2>
-        <p class="lead">
-          I'm a developer who cares about design. I like big type, bold colour, and
-          interfaces that feel quick and confident.
-        </p>
-        <p class="body-copy">
-          Write a few lines about yourself here: what you study or work on, the tools
-          you love, and the kind of projects you want next.
-        </p>
-        <ul class="skills" aria-label="Tools">
-          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Figma</li><li>GSAP</li><li>Git</li>
-        </ul>
-      </div>
-    </section>
-  </main>
-
-  <!-- ============ CONTACT ============ -->
-  <footer class="contact" id="contact">
-    <span class="tag reveal"><i class="dot"></i>Contact</span>
-    <h2 class="contact-title reveal">Let's work<br />together</h2>
-    <div class="contact-actions reveal">
-      <div class="email-box">
-        <a class="pill pill-accent pill-lg magnetic" href="mailto:you@example.com" id="emailLink">you@example.com ↗</a>
-        <button class="pill pill-ghost" id="copyBtn" type="button">Copy email</button>
-      </div>
-      <div class="socials">
-        <a href="https://github.com/klusaketh" class="pill pill-ghost">GitHub</a>
-        <a href="#" class="pill pill-ghost">LinkedIn</a>
-        <a href="#" class="pill pill-ghost">Instagram</a>
-      </div>
-    </div>
-    <div class="footer-giant" aria-hidden="true">SAKETH</div>
-    <div class="footer-bar">
-      <p>© <span id="year"></span> Saketh. Built by hand.</p>
-      <p class="sample-note">Projects marked "Sample" are placeholders.</p>
-      <a href="#top" class="to-top">Back to top ↑</a>
-    </div>
-  </footer>
-
-  <!-- Floating dock that appears once you scroll past the hero -->
-  <nav class="dock" id="dock" aria-label="Quick navigation">
-    <a href="#work">Work</a>
-    <a href="#services">Services</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-    <button type="button" id="paletteCycle" class="dock-palette" aria-label="Next colour palette"></button>
-  </nav>
-
-  <script src="script.js"></script>
-</body>
+    <script>
+      // Apply the saved theme before first paint (dark is the default).
+      var dark = true
+      try {
+        dark = localStorage.getItem('theme') !== 'light'
+      } catch (e) {}
+      document.documentElement.classList.toggle('dark', dark)
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This portfolio needs JavaScript to display.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
