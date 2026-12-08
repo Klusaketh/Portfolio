@@ -17,7 +17,6 @@ function seoFromData() {
         .replace(/%SITE_URL%/g, esc(site.url))
         .replace(/%OG_IMAGE%/g, esc(og))
         .replace(/%OG_TITLE%/g, esc(`${profile.displayName} | ${profile.headline}`))
-        .replace(/%THEME_COLOR%/g, esc(site.themeColor))
     },
   }
 }

@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" data-palette="ember">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>%SITE_TITLE%</title>
     <meta name="description" content="%SITE_DESCRIPTION%" />
-    <meta name="theme-color" content="%THEME_COLOR%" />
+    <meta name="theme-color" content="#d86a1c" />
     <link rel="canonical" href="%SITE_URL%" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
@@ -22,13 +22,16 @@
     <meta name="twitter:image" content="%OG_IMAGE%" />
 
     <script>
-      // Apply the saved theme before first paint (dark is the default).
-      var dark = true
+      // Mark JS as available (for entrance animations) and restore the visitor's palette before paint.
+      document.documentElement.classList.add('js')
       try {
-        dark = localStorage.getItem('theme') !== 'light'
+        var p = localStorage.getItem('palette')
+        if (p) document.documentElement.setAttribute('data-palette', p)
       } catch (e) {}
-      document.documentElement.classList.toggle('dark', dark)
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

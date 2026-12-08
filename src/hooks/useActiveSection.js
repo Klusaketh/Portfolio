@@ -1,23 +1,28 @@
 import { useEffect, useState } from 'react'
 
-// Returns the id of the section currently in the middle of the viewport.
-export function useActiveSection(ids) {
+// Id of the section in the middle of the screen, and whether the hero is out of view.
+export function useScrollState(ids) {
   const [active, setActive] = useState('')
+  const [pastHero, setPastHero] = useState(false)
 
   useEffect(() => {
-    const els = ids.map((id) => document.getElementById(id)).filter(Boolean)
-    if (!els.length) return undefined
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id)
-        })
-      },
+    const hero = document.querySelector('.hero')
+    const heroWatch = new IntersectionObserver(([e]) => setPastHero(!e.isIntersecting), { threshold: 0.25 })
+    if (hero) heroWatch.observe(hero)
+
+    const sectionWatch = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: '-45% 0px -50% 0px' },
     )
-    els.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
+    ids.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) sectionWatch.observe(el)
+    })
+    return () => {
+      heroWatch.disconnect()
+      sectionWatch.disconnect()
+    }
   }, [ids])
 
-  return active
+  return { active, pastHero }
 }
