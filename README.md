@@ -1,61 +1,122 @@
-# Portfolio
+# Saketh's Portfolio
 
-A bold, single-page portfolio in the style of the "giant word behind the person" hero designs
-(Creative Studio / Red Line / Grass-man / Viridia). Plain HTML + CSS + JS: no build step, no installs.
+One-page portfolio for **Paramkusam Saketha Sreevatsa (Saketh)**, aspiring AI/ML engineer.
+
+Poster-style design: the name **SAKETH** set huge behind a cut-out figure, glass cards, a pill navbar
+and four colour palettes (Ember, Redline, Meadow, Viridia) that visitors can switch between. Below the
+hero: top projects, skills, experience and education, about, and contact.
+
+Built with **React + Vite** and plain CSS.
+
+Live: https://klusaketh.github.io/Portfolio/
 
 ## Run it locally
 
-Open `index.html` in your browser. Or, for a local server:
+You need Node.js 18 or newer.
 
 ```bash
-python3 -m http.server 8000
-# then visit http://localhost:8000
+npm install
+npm run dev
 ```
 
-## How the hero effect works
+Open http://localhost:5173. The page reloads as you edit.
 
-Three layers are stacked with `z-index`:
+To test the production build:
 
-1. **Background**: a colour gradient (`--hero-bg` in `style.css`)
-2. **Giant word**: your name in huge type (`.giant`)
-3. **Person**: a photo of you **with the background removed** (`.person`), sitting on top of the word
+```bash
+npm run build      # outputs to dist/
+npm run preview    # serves dist/ at http://localhost:4173
+```
 
-Because the photo has a transparent background, your head and shoulders cover part of the letters,
-which is what makes it look "3D". The mouse moves the word and the photo in opposite directions (parallax).
+## Edit the content: only `src/data/portfolio.js`
 
-## What's in it
+Every piece of text, every link and every list on the site comes from **`src/data/portfolio.js`**.
+Components only read from it, so you never need to touch them to update the site.
 
-- Hero entrance: the name rises letter by letter, then the portrait and cards fade in
-- Mouse and scroll parallax on the name and the portrait
-- Custom cursor that turns into a "View" bubble over projects, and magnetic buttons (desktop)
-- Project cards with a light that follows the mouse and a slight 3D tilt
-- Service rows that fill with colour on hover, plus a four-step process
-- Floating menu at the bottom that appears after the hero and shows which section you're in
-- Four colour palettes (dots in the top bar, or the round button in the floating menu), remembered per visitor
-- Copy-email button, film-grain texture, scroll reveals, reduced-motion support, works on phones
+| To change...                         | Edit this export in `portfolio.js`  |
+|--------------------------------------|-------------------------------------|
+| Name, giant word, tagline, photo     | `profile`                           |
+| Hero text, the two stat cards        | `hero`                              |
+| Email, LinkedIn, GitHub              | `contact`                           |
+| Top projects (first one shown large) | `projects`                          |
+| Skills                               | `skills`                            |
+| Experience, education, certificates  | `experience`, `education`, `certifications` |
+| About text and tools                 | `about`                             |
+| Scrolling strip under the hero       | `marquee`                           |
+| Section titles and nav labels        | `sections`                          |
+| Page title, description, URL, default palette | `site`                     |
 
-## Make it yours (6 steps)
+**Placeholders:** any value written like `[SOMETHING]`, or an empty string `''`, counts as "not set".
+The matching button, link, image or line is hidden on the site. Once you put a real value in,
+it appears automatically. For example, set `live` on RIDO to its demo URL and a **Live demo** button appears.
 
-1. **Your photo:** take a waist-up photo against a plain wall with good lighting. Remove the background
-   (remove.bg, Canva "BG Remover", Photoshop "Remove Background", or `rembg` in Python).
-   Export it as a **PNG** and save it as `assets/me.png`.
-   In `index.html`, change `src="assets/me.svg"` to `src="assets/me.png"`.
-2. **Your name:** replace `SAKETH` / `Saketh` in `index.html` (hero `.giant`, about, footer, `<title>`).
-3. **Your text:** edit the headline, role, stats, projects, services and the about paragraph.
-4. **Your links:** replace `you@example.com` and the LinkedIn / Instagram `#` links.
-5. **Your colours:** pick a default palette on `<html data-palette="ember">`
-   (`ember`, `redline`, `meadow`, `viridia`), or edit the colour variables at the top of `style.css`.
-6. **Your projects:** swap the four sample projects for real ones, then delete the `Sample` chips
-   and the "Projects marked Sample are placeholders" line in the footer.
+**File paths** for things in `public/` are written without a leading slash, for example
+`'resume/Saketh_Resume.pdf'`. That way they work on both Vercel and GitHub Pages.
 
-To show real project screenshots, replace the `<span>` inside a `.work-thumb` with
-`<img src="assets/project1.jpg" alt="...">` and give the image `width:100%;height:100%;object-fit:cover`.
+## Add your photo, resume and screenshots
 
-## Put it online for free (GitHub Pages)
+| What         | Put the file in     | Then set in `portfolio.js`                      |
+|--------------|---------------------|-------------------------------------------------|
+| Photo        | `public/photo/`     | `profile.photo: 'photo/saketh.png'`             |
+| Resume PDF   | `public/resume/`    | `profile.resumePdf: 'resume/Saketh_Resume.pdf'` |
+| Screenshots  | `public/projects/`  | `image: 'projects/luminalearn.webp'` on that project |
 
-1. Merge this into your `main` branch.
-2. On GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch**,
-   choose `main` and `/ (root)`, then **Save**.
-3. After a minute your site is live at `https://<your-username>.github.io/<repo-name>/`.
+- **Photo:** a waist-up photo with the background removed (transparent `.png` or `.webp`), about
+  1000 px tall. It stands in front of the giant name. Until you add one, the illustrated figure
+  (`public/me.svg`) is shown.
+- **Screenshots:** 16:10 (e.g. 1280×800), ideally `.webp` under 200 KB. Until you add one, the card
+  shows a coloured poster with the project's word.
+- **Resume:** when `resumePdf` is set, a Resume button shows up in the hero and the contact section.
 
-Netlify or Vercel also work: drag the folder in, or connect the repo.
+## SEO and link previews
+
+`<title>`, the meta description and the Open Graph / Twitter tags are filled in from `site` and `profile`
+at build time (see `vite.config.js`), so link previews work without JavaScript.
+
+- `public/og-image.jpg` (1200×630) is the preview image shown on LinkedIn, WhatsApp, etc.
+- If the site moves (for example to Vercel), update `site.url`.
+
+## Deploy
+
+### GitHub Pages (current live site)
+
+The workflow in `.github/workflows/deploy.yml` builds the site and publishes it on every push to `main`.
+
+One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+### Vercel
+
+1. Go to https://vercel.com/new and import the `Klusaketh/Portfolio` repository.
+2. Vercel detects Vite automatically (build command `npm run build`, output folder `dist`). Click **Deploy**.
+3. Copy the URL Vercel gives you into `site.url` in `portfolio.js` and push.
+
+## Project structure
+
+```
+├── index.html                 # HTML shell (meta tags filled from portfolio.js at build time)
+├── public/
+│   ├── favicon.svg
+│   ├── og-image.jpg           # link-preview image
+│   ├── me.svg                 # placeholder figure until you add your photo
+│   ├── robots.txt
+│   ├── photo/  projects/  resume/
+├── src/
+│   ├── data/portfolio.js      # ← ALL content lives here
+│   ├── components/            # Hero, Marquee, Projects, Skills, Journey, About, Contact, Dock
+│   ├── hooks/                 # palette, scroll state, motion effects
+│   ├── lib/utils.js           # placeholder check, asset paths, link helpers
+│   ├── styles.css             # the four palettes and all styles
+│   ├── App.jsx
+│   └── main.jsx
+├── vite.config.js
+└── .github/workflows/deploy.yml
+```
+
+## Motion and accessibility
+
+- Hero letters rise in on load; the giant word and the figure move with the mouse and on scroll.
+- Custom cursor, magnetic buttons and tilting project cards on desktop only.
+- Sections fade up as they scroll in. Content is never hidden where the browser doesn't support it.
+- `prefers-reduced-motion` turns all of the motion off.
+- Semantic landmarks, alt text, visible keyboard focus, a skip link and 44px touch targets.
+- External links open in a new tab with `rel="noopener noreferrer"`.
