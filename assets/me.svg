@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <!-- Placeholder portrait (hooded figure with a light-up mask).
+       Replace with a transparent PNG of yourself; see README. Light comes from the left. -->
+  <defs>
+    <linearGradient id="hood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a3a40"/>
+      <stop offset=".45" stop-color="#1e1e22"/>
+      <stop offset="1" stop-color="#0c0c0e"/>
+    </linearGradient>
+    <linearGradient id="torso" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34343a"/>
+      <stop offset=".5" stop-color="#17171a"/>
+      <stop offset="1" stop-color="#060607"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9a6a4e"/>
+      <stop offset=".5" stop-color="#6b4532"/>
+      <stop offset="1" stop-color="#3a241a"/>
+    </linearGradient>
+    <linearGradient id="mask" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2a2a30"/>
+      <stop offset=".5" stop-color="#121215"/>
+      <stop offset="1" stop-color="#050506"/>
+    </linearGradient>
+    <radialGradient id="inner" cx=".5" cy=".55" r=".55">
+      <stop offset=".6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".65"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-300%" width="200%" height="700%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- torso -->
+  <path d="M0 800 C10 650 100 572 205 540 L255 524 L345 524 L395 540 C500 572 590 650 600 800 Z" fill="url(#torso)"/>
+  <!-- shoulder light edge -->
+  <path d="M0 800 C10 650 100 572 205 540" stroke="#6a6a72" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+  <!-- kangaroo pocket + seams -->
+  <path d="M170 800 C185 740 215 712 300 708 C385 712 415 740 430 800" stroke="#000" stroke-opacity=".45" stroke-width="4" fill="none"/>
+  <path d="M120 640 C140 700 150 760 150 800" stroke="#000" stroke-opacity=".35" stroke-width="3" fill="none"/>
+  <path d="M480 640 C460 700 450 760 450 800" stroke="#000" stroke-opacity=".35" stroke-width="3" fill="none"/>
+
+  <!-- hood (behind the face) -->
+  <path d="M148 330 C140 192 212 110 300 108 C390 110 462 192 452 330 C450 430 420 500 380 548 L220 548 C180 500 150 430 148 330 Z" fill="url(#hood)"/>
+  <!-- hood opening shadow -->
+  <ellipse cx="300" cy="318" rx="132" ry="168" fill="#050506"/>
+  <!-- neck -->
+  <path d="M252 430 L348 430 L344 548 Q300 576 256 548 Z" fill="url(#skin)"/>
+  <path d="M252 470 Q300 500 348 470 L348 430 L252 430 Z" fill="#000" opacity=".35"/>
+  <!-- head -->
+  <ellipse cx="300" cy="312" rx="104" ry="132" fill="url(#skin)"/>
+  <!-- hair fringe -->
+  <path d="M196 280 C192 210 240 172 300 172 C362 172 410 210 404 280 C392 248 368 232 336 226 C320 244 270 246 244 232 C222 244 204 260 196 280 Z" fill="#0e0907"/>
+  <!-- eyes -->
+  <path d="M244 318 Q262 308 280 318" stroke="#1a0f0a" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M320 318 Q338 308 356 318" stroke="#1a0f0a" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- inner hood vignette -->
+  <ellipse cx="300" cy="318" rx="132" ry="168" fill="url(#inner)"/>
+  <!-- hood rim, lit on the left -->
+  <path d="M168 330 C162 210 226 140 300 138 C374 140 438 210 432 330" stroke="#4a4a52" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M168 330 C162 230 205 168 258 146" stroke="#8a8a94" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+
+  <!-- tech mask -->
+  <path d="M204 352 C238 340 362 340 396 352 C402 404 372 462 300 474 C228 462 198 404 204 352 Z" fill="url(#mask)"/>
+  <path d="M206 356 C240 344 300 342 330 344" stroke="#5a5a64" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M300 352 L300 470" stroke="#000" stroke-opacity=".5" stroke-width="3"/>
+  <g filter="url(#glow)" stroke="#ff2d3d" stroke-width="7" stroke-linecap="round">
+    <line x1="236" y1="388" x2="284" y2="394"/>
+    <line x1="316" y1="394" x2="364" y2="388"/>
+    <line x1="244" y1="414" x2="285" y2="420"/>
+    <line x1="315" y1="420" x2="356" y2="414"/>
+  </g>
+
+  <!-- drawstrings -->
+  <path d="M262 548 C260 590 258 620 256 660" stroke="#d9d9de" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M338 548 C340 590 342 620 344 660" stroke="#9a9aa2" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <rect x="250" y="656" width="12" height="22" rx="4" fill="#e8e8ec"/>
+  <rect x="338" y="656" width="12" height="22" rx="4" fill="#a8a8b0"/>
+</svg>
