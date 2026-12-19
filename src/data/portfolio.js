@@ -16,8 +16,8 @@ export const site = {
   // Full public URL of the deployed site, ending with a slash. Change it if you move to Vercel.
   url: 'https://klusaketh.github.io/Portfolio/',
   ogImage: 'og-image.jpg',
-  // Starting colour palette: 'ember', 'redline', 'meadow' or 'viridia'.
-  defaultPalette: 'ember',
+  // Starting colour palette: 'midnight', 'ember', 'redline', 'meadow' or 'viridia'.
+  defaultPalette: 'midnight',
 }
 
 export const profile = {
@@ -30,7 +30,7 @@ export const profile = {
   statusChip: 'Open to AI/ML and Data roles',
   // Your photo with the background removed (transparent PNG works best), e.g. 'photo/saketh.png'.
   // While this is a placeholder, the illustrated figure (public/me.svg) is shown instead.
-  photo: '[PHOTO_PATH]',
+  photo: 'photo/saketh.webp',
   resumePdf: '[RESUME_PDF_PATH]', // e.g. 'resume/Saketh_Resume.pdf'
 }
 
@@ -64,7 +64,7 @@ export const sections = {
 export const marquee = ['Machine Learning', 'Python', 'LangChain + RAG', 'React', 'FastAPI', 'Power BI', 'Data Analysis']
 
 /**
- * Top projects, shown in this order. The first one is shown large.
+ * Top projects, shown in this order. cover indexes the 2 by 3 artwork atlas, starting at zero.
  * color: card colour when there is no screenshot. thumbWord: big word on that card.
  * image: screenshot inside /public (e.g. 'projects/luminalearn.webp'), '' for the coloured card.
  * problem / approach / result / myRole / badge: any of them can be '' and it is hidden.
@@ -76,6 +76,7 @@ export const projects = [
     badge: 'Team Lead (4 members)',
     color: '#ff7a1a',
     thumbWord: 'LUMINA',
+    cover: 0,
     problem: 'Students get the same content regardless of their level.',
     approach: 'A personalized learning track per student, an AI tutor (Gemini) and a personalized dashboard.',
     result: 'Every student gets a personalized learning track instead of just having doubts answered.',
@@ -91,6 +92,7 @@ export const projects = [
     badge: 'Live',
     color: '#e11d2e',
     thumbWord: 'PREPWISE',
+    cover: 1,
     problem: 'Students lack realistic, on-demand interview practice.',
     approach:
       'Mock interviews by voice or typing, coding practice and lessons, with scored feedback (rule-based, with optional OpenAI evaluation).',
@@ -114,7 +116,7 @@ export const projects = [
     myRole: '',
     stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Gemini', 'Tailwind CSS'],
     github: 'https://github.com/Klusaketh/rido',
-    live: '[RIDO_LIVE_URL]',
+    live: 'https://rido-rentals.vercel.app/',
     image: 'projects/rido.webp',
   },
   {
@@ -123,6 +125,7 @@ export const projects = [
     badge: '',
     color: '#2f6b4f',
     thumbWord: 'CREDIT',
+    cover: 2,
     problem: 'Loan analysts spend time on applications with clear outcomes.',
     approach:
       'Logistic regression on 12,000 loan applications with an affordability (FOIR) check, credit-score gating, a fairness check by gender and threshold tuning.',
@@ -139,6 +142,7 @@ export const projects = [
     badge: '',
     color: '#4f9be8',
     thumbWord: 'CHURN',
+    cover: 3,
     problem: '',
     approach:
       'Predicts churn for 7,043 customers and picks the decision threshold that minimizes retention cost instead of using 0.5.',
@@ -155,6 +159,7 @@ export const projects = [
     badge: 'Hackathon (team Hack Horizon)',
     color: '#c2410c',
     thumbWord: 'DELIVERY',
+    cover: 4,
     problem: '',
     approach: 'An ML model for delivery operations with a Streamlit dashboard for managers.',
     result: '',
@@ -170,6 +175,7 @@ export const projects = [
     badge: '',
     color: '#334155',
     thumbWord: 'NETRUNNER',
+    cover: 5,
     problem: '',
     approach:
       '12 OWASP-aligned scanning modules (SQLi, XSS, CSRF and more), a custom MVC framework, confidence scoring and background scanning.',

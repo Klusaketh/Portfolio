@@ -32,3 +32,15 @@ export const CopyIcon = (p) => (
     <rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a1 1 0 0 1 1-1h10" />
   </svg>
 )
+
+export const ArrowIcon = () => (
+  <svg {...base} className="diagonal" width="1em" height="1em">
+    <path d="M5 19 19 5M5 5h14v14" />
+  </svg>
+)
+
+export const PlaybackIcon = ({ paused }) => (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+    <path d={paused ? 'M3 1L15 8L3 15Z' : 'M3 2H6V14H3ZM10 2H13V14H10Z'} />
+  </svg>
+)

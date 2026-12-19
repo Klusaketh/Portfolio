@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { contact, footer, profile, sections } from '../data/portfolio.js'
 import { asset, external, isSet } from '../lib/utils.js'
-import { CopyIcon, DownloadIcon, GitHubIcon, LinkedInIcon } from './Icons.jsx'
+import { ArrowIcon, CopyIcon, DownloadIcon, GitHubIcon, LinkedInIcon } from './Icons.jsx'
 
 export default function Contact() {
   const [status, setStatus] = useState('')
@@ -28,13 +28,13 @@ export default function Contact() {
         <div>
           {hasEmail ? (
             <>
-              <a className="pill pill-accent pill-lg magnetic" href={`mailto:${contact.email}`}>{contact.email} ↗</a>
+              <a className="pill pill-accent pill-lg magnetic" href={`mailto:${contact.email}`}>{contact.email} <ArrowIcon /></a>
               <button className="pill pill-ghost" type="button" onClick={copy}><CopyIcon /> Copy email</button>
             </>
           ) : (
             isSet(contact.linkedin) && (
               <a className="pill pill-accent pill-lg magnetic" href={contact.linkedin} {...external}>
-                Message me on LinkedIn ↗
+                Message me on LinkedIn <ArrowIcon />
               </a>
             )
           )}

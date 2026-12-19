@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 
-export const PALETTES = ['ember', 'redline', 'meadow', 'viridia']
-const THEME_COLOR = { ember: '#d86a1c', redline: '#eeece9', meadow: '#5b9ee0', viridia: '#33493a' }
+export const PALETTES = ['midnight', 'ember', 'redline', 'meadow', 'viridia']
+const THEME_COLOR = { midnight: '#0e1524', ember: '#d86a1c', redline: '#eeece9', meadow: '#5b9ee0', viridia: '#33493a' }
 
 export function usePalette(fallback) {
   const [palette, setPalette] = useState(() => {
