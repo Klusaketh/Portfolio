@@ -31,7 +31,7 @@ export const profile = {
   // Your photo with the background removed (transparent PNG works best), e.g. 'photo/saketh.png'.
   // While this is a placeholder, the illustrated figure (public/me.svg) is shown instead.
   photo: 'photo/saketh.webp',
-  resumePdf: '[RESUME_PDF_PATH]', // e.g. 'resume/Saketh_Resume.pdf'
+  resumePdf: 'resume/Saketh-Resume.pdf', // e.g. 'resume/Saketh_Resume.pdf'
 }
 
 export const hero = {
@@ -40,7 +40,6 @@ export const hero = {
   roleNote: 'Trainee at Calibo AI Academy.',
   stats: [
     { label: 'Status', value: 'Open to roles', live: true },
-    { label: 'CGPA', value: '9.14' },
   ],
   card: { lines: ['Hiring for AI/ML', 'or Data roles?'], small: "Let's talk" },
 }
@@ -78,6 +77,12 @@ export const projects = [
     thumbWord: 'LuminaLearn AI',
     cover: 0,
     summary: 'LuminaLearn helps students solve coding problems through guided questions. They can ask for help by voice or text and run Python code in the browser.',
+    problem: 'A complete solution can take the learning out of a coding exercise. Students need a useful next step.',
+    flow: [
+      ['Next.js', 'Accept a spoken question, text or Python code.'],
+      ['FastAPI + Gemini', 'Choose one of four tutor specialists and return a guiding question.'],
+      ['Learning dashboard', 'Update topic mastery after quizzes with Bayesian knowledge tracing.'],
+    ],
     details: [
       ['A tutoring example', 'If a countdown function keeps calling itself, the tutor asks what should happen at zero and whether the code ever reaches it.'],
       ['My role', 'I led a team of four and built the AI tutor and student dashboard. The dashboard tracks progress by topic after each quiz.'],
@@ -85,7 +90,8 @@ export const projects = [
     stack: ['Next.js', 'FastAPI', 'PostgreSQL', 'Redis', 'SQLAlchemy', 'Gemini', 'Docker'],
     github: 'https://github.com/Klusaketh/luminalearn',
     live: '',
-    image: '',
+    image: 'projects/luminalearn.jpg',
+    imageAlt: 'LuminaLearn voice tutor demonstration on the home page',
   },
   {
     title: 'PrepWise AI',
@@ -94,6 +100,12 @@ export const projects = [
     thumbWord: 'PrepWise AI',
     cover: 1,
     summary: 'PrepWise lets candidates practise mock interviews across nine tracks. They can speak or type an answer and see exactly what they missed.',
+    problem: 'A single interview score leaves candidates guessing what to practise next.',
+    flow: [
+      ['React', 'Capture a spoken or typed answer in one of nine tracks.'],
+      ['Node.js + Express', 'Check key concepts or answer structure, with optional OpenAI feedback.'],
+      ['Revision queue', 'Return question-level feedback and schedule weak answers for practice.'],
+    ],
     details: [
       ['Feedback', 'The report highlights missing technical concepts. For behavioural answers, it checks for a clear situation, task, action and result.'],
       ['Follow-up practice', 'Candidates can compare their answers with examples. PrepWise schedules weak answers and bookmarked questions for review.'],
@@ -101,7 +113,8 @@ export const projects = [
     stack: ['React', 'Vite', 'Node.js', 'Express'],
     github: 'https://github.com/Klusaketh/PREPWISE-AI-INTERVIEW-PRACTICE-PLATFORM',
     live: 'https://prepwise-ai-xuh9.onrender.com',
-    image: '',
+    image: 'projects/prepwise.jpg',
+    imageAlt: 'PrepWise interview practice home page with a sample frontend interview',
   },
   {
     title: 'RIDO',
@@ -110,6 +123,12 @@ export const projects = [
     thumbWord: 'RIDO',
     cover: 2,
     summary: 'RIDO helps rental staff find an available vehicle, book it for a customer and manage the rental through payment and return.',
+    problem: 'A vehicle can appear free while another employee books it or schedules maintenance.',
+    flow: [
+      ['React + TypeScript', 'Send the vehicle and rental dates selected by staff.'],
+      ['FastAPI', 'Check maintenance and existing reservations before confirming.'],
+      ['PostgreSQL', 'Enforce non-overlapping reservations even when requests arrive together.'],
+    ],
     details: [
       ['Availability', 'The dashboard checks bookings and maintenance dates before showing a vehicle as available. Staff can review suggested vehicles and prices.'],
       ['Preventing double bookings', 'If two staff members try to reserve the same vehicle for overlapping dates, PostgreSQL blocks the second booking.'],
@@ -126,6 +145,12 @@ export const projects = [
     thumbWord: 'Credit Screening',
     cover: 3,
     summary: 'This tool helps loan analysts prioritise applications for review based on credit scores and the ability to repay.',
+    problem: 'Analysts need a consistent way to decide which applications deserve a closer look.',
+    flow: [
+      ['Application data', 'Compare income, fixed payments and credit score.'],
+      ['Logistic regression', 'Estimate risk using a model trained on 12,000 applications.'],
+      ['Analyst review', 'Use the cutoff to flag applications for human review.'],
+    ],
     details: [
       ['How it works', 'The engine combines a logistic regression model trained on 12,000 applications with a credit score check. It also compares fixed monthly payments with income.'],
       ['Review and fairness', 'I tested how the cutoff changed which applications the tool flagged for review. I also compared outcomes across gender groups.'],
@@ -142,6 +167,12 @@ export const projects = [
     thumbWord: 'Telecom Churn',
     metric: '0.43',
     summary: 'The model predicts which customers are likely to leave a telecom provider and helps the team target retention offers.',
+    problem: 'Retention offers cost money, but missing a customer who is about to leave can cost more.',
+    flow: [
+      ['Customer records', 'Encode customer data and separate training and test sets.'],
+      ['Random forest', 'Estimate the probability that each customer will leave.'],
+      ['Cost comparison', 'Evaluate 99 cutoffs against the cost of incorrect decisions.'],
+    ],
     details: [
       ['Finding the cutoff', 'I trained a random forest on 7,043 customer records and tested 99 cutoffs to balance the cost of offers against the cost of losing customers.'],
       ['Test results', 'Lowering the cutoff from 0.50 to 0.43 cut the estimated cost by $1,800 on the test data, from $125,650 to $123,850.'],
@@ -149,7 +180,8 @@ export const projects = [
     stack: ['Python', 'scikit-learn', 'pandas', 'Matplotlib'],
     github: 'https://github.com/Klusaketh/Paramkusam_Saketha_Sreevatsa_Logistic_Regression_Assignment_06-10-2026',
     live: '',
-    image: '',
+    image: 'projects/threshold.png',
+    imageAlt: 'Notebook chart showing minimum estimated cost at a threshold of 0.43',
     notebook: 'logisticregression.ipynb',
   },
   {
@@ -159,8 +191,15 @@ export const projects = [
     thumbWord: 'Delivery Intelligence',
     cover: 4,
     summary: 'Our hackathon team built a dashboard that lets operations managers review delivery predictions for quick-commerce orders.',
+    problem: 'Operations staff need access to model predictions during daily planning.',
+    flow: [
+      ['Delivery data', 'Use order information as the input for prediction.'],
+      ['Python + scikit-learn', 'Generate delivery predictions from the input data.'],
+      ['Streamlit', 'Present the predictions in a browser for operations managers.'],
+    ],
     details: [
-      ['From model to dashboard', 'A Python model generates predictions with scikit-learn. Streamlit displays them in a browser so managers can review the results without running Python themselves.'],
+      ['Solution', 'We connected a scikit-learn model to a Streamlit dashboard.'],
+      ['Outcome', 'Managers can review predictions in their browser without running Python themselves.'],
     ],
     stack: ['Python', 'scikit-learn', 'Streamlit'],
     github: '',
@@ -174,8 +213,15 @@ export const projects = [
     thumbWord: 'NETRUNNER',
     cover: 5,
     summary: 'NETRUNNER helps developers review potential security issues in their web applications. It runs 12 checks based on OWASP guidance in the background.',
+    problem: 'Developers need a way to decide which potential issues merit manual review first.',
+    flow: [
+      ['PHP application', 'Start a review of an authorised web application.'],
+      ['Background processing', 'Organise the results of 12 OWASP-aligned checks.'],
+      ['Review', 'Display confidence scores alongside findings for manual verification.'],
+    ],
     details: [
-      ['Reviewing findings', 'A confidence score shows how strongly the evidence supports each finding. Developers can use it to prioritise issues for manual verification.'],
+      ['Solution', 'Each finding includes a confidence score based on the evidence behind it.'],
+      ['Outcome', 'Developers can prioritise the findings that need manual verification.'],
     ],
     stack: ['PHP 8', 'MySQL'],
     github: '',
@@ -204,14 +250,11 @@ export const experience = [
   {
     role: 'Trainee',
     org: 'Calibo AI Academy',
-    dates: '[DATES]',
-    text: 'Supervised learning, EDA, SQL, Power BI and data engineering case studies on industry use cases (banking, retail, telecom, healthcare).',
+    text: 'I use Python, SQL and Power BI to explore data, train models and present findings from telecom, retail, banking and healthcare case studies.',
   },
   {
     role: 'Assistant Supervisor',
-    org: '[AGENCY_NAME]',
-    dates: '[DATES]',
-    text: 'Led and guided a team of 10.',
+    text: 'I supervised a team of ten and guided their day-to-day work.',
   },
 ]
 
@@ -219,23 +262,20 @@ export const education = [
   {
     degree: 'B.Tech, Computer Science and Engineering',
     school: 'KL University, Vijayawada',
-    years: '2023 - 2027',
-    score: 'CGPA 9.14',
+    years: '2023 – 2027',
   },
-]
-
-export const certifications = [
-  { name: 'AWS Certified Cloud Practitioner', issuer: 'Amazon Web Services', link: '[CREDENTIAL_LINK]' },
-  { name: 'Certification in AI and Data Science', issuer: 'IIT Indore', link: '[CREDENTIAL_LINK]' },
 ]
 
 export const about = {
   title: "Hi, I'm Saketh.",
-  lead: "I'm Paramkusam Saketha Sreevatsa, a final-year computer science student at KL University and a trainee at Calibo AI Academy.",
-  body:
-    'I like working on the decisions behind an application. In LuminaLearn, that means choosing a hint that helps a student keep going. In my telecom project, it meant working out when a retention offer was worth its cost.',
-  tools: ['Python', 'scikit-learn', 'pandas', 'LangChain', 'React', 'FastAPI', 'PostgreSQL', 'Power BI', 'Docker', 'AWS'],
-  badge: 'Open to AI/ML and Data roles',
+  lead: "I build AI tools that help people learn, practise for interviews and make decisions with data.",
+  body: "I’m Paramkusam Saketha Sreevatsa, a final-year computer science student at KL University and a trainee at Calibo AI Academy. I led a team of four to build LuminaLearn, a tutor that guides students through coding problems one question at a time.",
+  badge: 'Open to AI/ML and data roles',
+  stats: [
+    { value: projects.length, label: 'Projects' },
+    { value: 4, label: 'Team members' },
+    { value: 22, label: 'Subjects in LuminaLearn' },
+  ],
 }
 
 export const footer = {

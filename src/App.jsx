@@ -38,7 +38,7 @@ export default function App() {
         <Projects onOpen={openProject} paused={still || !!detail} />
         <Skills />
         <Journey />
-        <About />
+        <About still={still} />
       </main>
       <Contact />
       <Dock active={active} visible={pastHero} onNextPalette={next} />

@@ -1,11 +1,51 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { external, isSet } from '../lib/utils.js'
 import { ExternalIcon, GitHubIcon } from './Icons.jsx'
 import Artwork from './Artwork.jsx'
 
+function Preview({ project }) {
+  const viewer = useRef(null)
+  const [zoom, setZoom] = useState(false)
+  if (!project.image) return <Artwork project={project} detail />
+  return (
+    <>
+      <button className="preview-button" onClick={() => viewer.current.showModal()} aria-label={'Enlarge ' + project.title + ' preview'}>
+        <Artwork project={project} detail />
+        <span aria-hidden="true">⤢</span>
+      </button>
+      <dialog className="viewer" ref={viewer} aria-label={project.title + ' preview'}
+        onClose={() => setZoom(false)}
+        onClick={e => { if (e.target === viewer.current) viewer.current.close() }}>
+        <div className="detail-bar">
+          <button className="pill pill-ghost" onClick={() => setZoom(!zoom)}>{zoom ? 'Fit screen' : 'Zoom in'}</button>
+          <button className="circle viewer-close" aria-label="Close preview" onClick={() => viewer.current.close()}>×</button>
+        </div>
+        <div className={'image-pan' + (zoom ? ' zoom' : '')}>
+          <Artwork project={project} detail />
+        </div>
+      </dialog>
+    </>
+  )
+}
+
 export default function ProjectDialog({ project: p, source, onClose, still }) {
   const ref = useRef(null)
   const closing = useRef(false)
+
+  const [architecture, setArchitecture] = useState(false)
+  const touch = useRef(null)
+  function select(value) {
+    setArchitecture(value)
+    ref.current.scrollTop = 0
+  }
+  function swipe(e) {
+    const start = touch.current
+    if (!start || e.changedTouches.length !== 1) return
+    const dx = e.changedTouches[0].clientX - start.clientX
+    const dy = e.changedTouches[0].clientY - start.clientY
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) select(dx < 0)
+    touch.current = null
+  }
 
   function animate(exit) {
     const el = ref.current
@@ -33,6 +73,7 @@ export default function ProjectDialog({ project: p, source, onClose, still }) {
   }, [])
 
   function dismiss(e) {
+    if (e.target !== ref.current && e.type === "cancel") return
     e.preventDefault()
     if (closing.current) return
     closing.current = true
@@ -47,19 +88,39 @@ export default function ProjectDialog({ project: p, source, onClose, still }) {
       aria-describedby="detail-summary" onCancel={dismiss}
       onClick={e => { if (e.target === ref.current) dismiss(e) }}>
       <div className="detail-bar">
-        <span>{p.subtitle}</span>
+        <div className="views" role="group" aria-label="Project view">
+          <button aria-pressed={!architecture} onClick={() => select(false)}>Overview</button>
+          <button aria-pressed={architecture} onClick={() => select(true)}>Architecture</button>
+        </div>
         <button className="circle close" aria-label="Close project" onClick={dismiss}>×</button>
       </div>
-      <div className="detail-layout">
+      <div className="detail-layout"
+        onTouchStart={e => {
+          touch.current = e.touches.length === 1 && !e.target.closest('.viewer') ? e.touches[0] : null
+        }}
+        onTouchEnd={swipe} onTouchCancel={() => { touch.current = null }}>
         <div className="work-body">
           <h3 id="detail-title">{p.title}</h3>
           <p id="detail-summary">{p.summary}</p>
-          {p.details.map(([heading, text]) => (
-            <div className="detail-section" key={heading}>
-              <h4>{heading}</h4>
-              <p>{text}</p>
+          {architecture ? (
+            <ol className="flow" aria-label="Architecture flow">
+              {p.flow.map(([heading, text], i) => (
+                <li key={heading}>
+                  <span aria-hidden="true">{i + 1}</span>
+                  <div><h4>{heading}</h4><p>{text}</p></div>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <div className="case-copy">
+              {[[ 'Problem', p.problem ], ...p.details].map(([heading, text]) => (
+                <div className="detail-section" key={heading}>
+                  <h4>{heading}</h4>
+                  <p>{text}</p>
+                </div>
+              ))}
             </div>
-          ))}
+          )}
           {(isSet(p.live) || isSet(p.github)) && (
             <div className="work-links">
               {isSet(p.live) && (
@@ -82,7 +143,7 @@ export default function ProjectDialog({ project: p, source, onClose, still }) {
         </div>
         <div className="detail-media">
           <div className="detail-visual">
-            <Artwork project={p} detail />
+            <Preview project={p} />
           </div>
           {p.stack.length > 0 && (
             <div className="detail-tech">

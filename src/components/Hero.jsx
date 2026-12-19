@@ -75,7 +75,7 @@ export default function Hero({ palette, onPalette, paused, reduced, toggle }) {
       <p className="hero-summary">{profile.tagline}</p>
       <a className="explore" href={'#' + sections.projects.id}>View projects <span aria-hidden="true">↓</span></a>
       <div className="social">
-        {isSet(profile.resumePdf) && <a href={asset(profile.resumePdf)} className="circle" aria-label="Resume" {...external}><DownloadIcon /></a>}
+        {isSet(profile.resumePdf) && <a href={asset(profile.resumePdf)} className="circle" aria-label="Download resume" download><DownloadIcon /></a>}
         {isSet(contact.linkedin) && <a href={contact.linkedin} className="circle" aria-label="LinkedIn" {...external}><LinkedInIcon /></a>}
         {isSet(contact.github) && <a href={contact.github} className="circle" aria-label="GitHub" {...external}><GitHubIcon /></a>}
         {!reduced && <button type="button" className="circle playback" aria-label={paused ? 'Resume motion' : 'Pause motion'} onClick={toggle}>

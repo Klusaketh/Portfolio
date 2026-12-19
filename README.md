@@ -32,3 +32,10 @@ Edit `src/data/portfolio.js` for profile details, links, projects, skills, exper
 - Pause motion from the hero or pause gallery rotation separately. Reduced motion preferences disable automatic motion and transitions.
 - Cycle through Midnight, Ember, Redline, Meadow and Viridia. The choice persists when storage is available.
 - Check the compact menu, portrait, project controls, email and phone links, copy buttons and bottom navigation in portrait and landscape.
+
+## Portfolio maintenance
+
+- Replace `public/resume/Saketh-Resume.pdf` when the resume changes. The view and download buttons share one file. The WhatsApp destination comes from the contact phone number.
+- Each project includes a short summary, a problem, key details and a three-step architecture flow. The first two previews render the original landing components from LuminaLearn and PrepWise. RIDO uses its dashboard screenshot and Telecom uses the original notebook chart. The other three use illustrations.
+- The GitHub activity panel reads numeric levels from the public daily contribution SVG in Klusaketh/Klusaketh. A saved grid from the same source is shown when unavailable. No token is needed.
+- Skills and WhatsApp marks in `public/skills.svg` are from [Simple Icons](https://simpleicons.org/) v13 and v11 (CC0). Trademarks belong to their respective owners.
