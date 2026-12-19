@@ -153,7 +153,7 @@ export default function Projects({ onOpen, paused }) {
     <section id={sections.projects.id} className="projects" ref={section} aria-labelledby="work-title"
       onKeyDown={keys} onFocus={e => { if (!e.target.closest('.auto')) setAuto(false) }}>
       <div className="gallery-head">
-        <h2 id="work-title">Selected work</h2>
+        <h2 id="work-title">{sections.projects.title}</h2>
         <div role="group" aria-label="Project layout">
           <button aria-pressed={!list} onClick={() => setList(false)}>Gallery</button>
           <button aria-pressed={list} onClick={() => { setHover(false); setList(true) }}>List</button>

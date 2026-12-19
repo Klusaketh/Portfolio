@@ -1,17 +1,19 @@
 import { asset, isSet } from '../lib/utils.js'
 
-// Shared by the orbit, gallery, list and detail view. Artwork tiles share one request.
-export default function Artwork({ project: p }) {
-  if (isSet(p.image)) {
-    return <img className="art" src={asset(p.image)} alt="" draggable="false" />
+// Covers identify the projects in the gallery. Show real product evidence where available.
+export default function Artwork({ project: p, detail = false }) {
+  if (isSet(p.image) && (detail || (!Number.isInteger(p.cover) && !p.metric))) {
+    return <img className="art" src={asset(p.image)} alt={p.imageAlt || p.title + ' dashboard'} draggable="false" />
   }
-  if (!Number.isInteger(p.cover)) {
-    return <span className="art poster" style={{ background: p.color }}>{p.thumbWord}</span>
-  }
+  const illustrated = Number.isInteger(p.cover)
+  const background = illustrated ? {
+    backgroundImage: 'url(' + asset('projects/covers.webp') + ')',
+    backgroundPosition: (p.cover % 2 ? '99.5%' : '.5%') + ' ' + [.25, 50, 99.75][Math.floor(p.cover / 2)] + '%',
+  } : { backgroundColor: p.color }
   return (
-    <span className="art" aria-hidden="true" style={{
-      backgroundImage: 'url(' + asset('projects/covers.webp') + ')',
-      backgroundPosition: (p.cover % 2 ? '99.7%' : '.3%') + ' ' + [0.15, 50, 99.85][Math.floor(p.cover / 2)] + '%',
-    }} />
+    <span className="art cover" aria-hidden="true" style={background}>
+      {p.metric && <span className="threshold"><b>{p.metric}</b>Optimal threshold</span>}
+      <span className="cover-name">{p.thumbWord || p.title}</span>
+    </span>
   )
 }

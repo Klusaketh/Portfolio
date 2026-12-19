@@ -31,7 +31,7 @@ export default function App() {
       <a className="skip" href={`#${sections.projects.id}`}>Skip to work</a>
       <div className="grain" aria-hidden="true" />
 
-      <Hero palette={palette} onPalette={next} onOpen={openProject}
+      <Hero palette={palette} onPalette={next}
         paused={still || !!detail} reduced={reduced} toggle={() => setPaused(!paused)} />
       <Marquee />
       <main>

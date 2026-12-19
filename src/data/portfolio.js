@@ -26,7 +26,7 @@ export const profile = {
   giantWord: 'SAKETH', // the huge word behind your photo
   headline: 'Aspiring AI/ML Engineer | B.Tech CSE, KL University',
   tagline:
-    'I build ML models and AI-powered web apps, from data analysis in Python to deployed full-stack products.',
+    'I build AI tutors, interview tools and machine learning models for business decisions.',
   statusChip: 'Open to AI/ML and Data roles',
   // Your photo with the background removed (transparent PNG works best), e.g. 'photo/saketh.png'.
   // While this is a placeholder, the illustrated figure (public/me.svg) is shown instead.
@@ -46,16 +46,17 @@ export const hero = {
 }
 
 export const contact = {
-  email: '[EMAIL]',
+  email: 'saketh.paramkusam5@outlook.com',
+  phone: '+91 87909 94241',
   linkedin: 'https://www.linkedin.com/in/paramkusamsakethasreevatsa',
   github: 'https://github.com/Klusaketh',
 }
 
 // Navbar / floating dock labels and section headings.
 export const sections = {
-  projects: { id: 'work', nav: 'Work', tag: 'Top projects', title: ["Things I've", 'built lately'] },
+  projects: { id: 'work', nav: 'Work', tag: 'Top projects', title: 'Selected work' },
   skills: { id: 'skills', nav: 'Skills', tag: 'Skills', title: ['What I', 'work with'] },
-  journey: { id: 'journey', nav: 'Journey', tag: 'Experience & education', title: ['Where I', 'learned it'] },
+  journey: { id: 'journey', nav: 'Journey', tag: 'Journey', title: ['Experience', '& education'] },
   about: { id: 'about', nav: 'About', tag: 'About' },
   contact: { id: 'contact', nav: 'Contact', tag: 'Contact', title: ["Let's work", 'together'] },
 }
@@ -72,16 +73,16 @@ export const marquee = ['Machine Learning', 'Python', 'LangChain + RAG', 'React'
 export const projects = [
   {
     title: 'LuminaLearn AI',
-    subtitle: 'Adaptive learning platform',
-    badge: 'Team Lead (4 members)',
+    subtitle: 'Socratic tutoring and adaptive learning',
+    badge: 'Team lead · 4 members',
     color: '#ff7a1a',
-    thumbWord: 'LUMINA',
+    thumbWord: 'LuminaLearn AI',
     cover: 0,
-    problem: 'Students get the same content regardless of their level.',
-    approach: 'A personalized learning track per student, an AI tutor (Gemini) and a personalized dashboard.',
-    result: 'Every student gets a personalized learning track instead of just having doubts answered.',
-    myRole: 'Built the AI tutor and the personalized dashboard modules.',
-    stack: ['Next.js', 'FastAPI', 'PostgreSQL', 'Redis', 'LangChain', 'ChromaDB', 'Gemini', 'Docker'],
+    problem: 'Students who get stuck on a coding problem need a useful hint without losing the chance to solve it themselves.',
+    approach: 'The tutor routes each question to one of four specialists. A knowledge-tracing model updates topic mastery after each quiz.',
+    result: 'Students can ask for a hint by voice or text, test their Python code and see which topics need review.',
+    myRole: 'Led a four-person team and built the AI tutor and student dashboard.',
+    stack: ['Next.js', 'FastAPI', 'PostgreSQL', 'Redis', 'SQLAlchemy', 'Gemini', 'Docker'],
     github: 'https://github.com/Klusaketh/luminalearn',
     live: '[LUMINALEARN_LIVE_URL]',
     image: '',
@@ -91,12 +92,12 @@ export const projects = [
     subtitle: 'Interview practice platform',
     badge: 'Live',
     color: '#e11d2e',
-    thumbWord: 'PREPWISE',
+    thumbWord: 'PrepWise AI',
     cover: 1,
-    problem: 'Students lack realistic, on-demand interview practice.',
+    problem: 'A practice score alone gives candidates little guidance on what to improve.',
     approach:
-      'Mock interviews by voice or typing, coding practice and lessons, with scored feedback (rule-based, with optional OpenAI evaluation).',
-    result: 'Live on Render.',
+      'Candidates answer by voice or text across nine tracks. The evaluator checks key concepts, answer structure and filler words. OpenAI feedback is optional.',
+    result: 'A question-by-question report shows missed concepts and adds weak answers to a spaced revision queue.',
     myRole: '',
     stack: ['React', 'Vite', 'Node.js', 'Express'],
     github: 'https://github.com/Klusaketh/PREPWISE-AI-INTERVIEW-PRACTICE-PLATFORM',
@@ -105,17 +106,18 @@ export const projects = [
   },
   {
     title: 'RIDO',
-    subtitle: 'AI-powered vehicle rental management system',
+    subtitle: 'Vehicle rentals and fleet operations',
     badge: '',
     color: '#4f46e5',
     thumbWord: 'RIDO',
+    cover: 2,
     problem: '',
     approach:
-      'Three-tier app for vehicles, customers, rentals, payments and maintenance, with five AI features: rental assistant, recommendations, smart search, dynamic pricing and business insights.',
-    result: 'No double bookings: a row lock, an availability check and a PostgreSQL exclusion constraint.',
+      'A React dashboard brings bookings, payments and maintenance together. A rules engine ranks vehicles and suggests prices that staff can review.',
+    result: 'Availability checks and a PostgreSQL exclusion constraint prevent overlapping bookings for the same vehicle.',
     myRole: '',
     stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Gemini', 'Tailwind CSS'],
-    github: 'https://github.com/Klusaketh/rido',
+    github: 'https://github.com/Klusaketh/RIDO',
     live: 'https://rido-rentals.vercel.app/',
     image: 'projects/rido.webp',
   },
@@ -124,8 +126,8 @@ export const projects = [
     subtitle: 'Loan application triage',
     badge: '',
     color: '#2f6b4f',
-    thumbWord: 'CREDIT',
-    cover: 2,
+    thumbWord: 'Credit Screening',
+    cover: 3,
     problem: 'Loan analysts spend time on applications with clear outcomes.',
     approach:
       'Logistic regression on 12,000 loan applications with an affordability (FOIR) check, credit-score gating, a fairness check by gender and threshold tuning.',
@@ -141,27 +143,28 @@ export const projects = [
     subtitle: 'Cost-aware churn prediction',
     badge: '',
     color: '#4f9be8',
-    thumbWord: 'CHURN',
-    cover: 3,
+    thumbWord: 'Telecom Churn',
+    metric: '0.43',
     problem: '',
     approach:
-      'Predicts churn for 7,043 customers and picks the decision threshold that minimizes retention cost instead of using 0.5.',
-    result: '',
+      'I trained a random forest on a dataset of 7,043 telecom customers and compared 99 decision thresholds using the cost of retention offers and missed churners.',
+    result: 'Under the notebook’s assumptions, a threshold of 0.43 lowered expected test-set cost from $125,650 to $123,850, a modeled difference of $1,800.',
     myRole: '',
-    stack: ['Python', 'scikit-learn', 'pandas'],
+    stack: ['Python', 'scikit-learn', 'pandas', 'Matplotlib'],
     github: 'https://github.com/Klusaketh/Paramkusam_Saketha_Sreevatsa_Logistic_Regression_Assignment_06-10-2026',
     live: '',
     image: '',
+    notebook: 'logisticregression.ipynb',
   },
   {
     title: 'Quick-Commerce Delivery Intelligence',
-    subtitle: 'Delivery operations ML',
-    badge: 'Hackathon (team Hack Horizon)',
+    subtitle: 'Delivery operations dashboard',
+    badge: 'Hackathon · Hack Horizon',
     color: '#c2410c',
-    thumbWord: 'DELIVERY',
+    thumbWord: 'Delivery Intelligence',
     cover: 4,
     problem: '',
-    approach: 'An ML model for delivery operations with a Streamlit dashboard for managers.',
+    approach: 'A Streamlit dashboard presents delivery model predictions to operations managers.',
     result: '',
     myRole: '',
     stack: ['Python', 'scikit-learn', 'Streamlit'],
@@ -178,7 +181,7 @@ export const projects = [
     cover: 5,
     problem: '',
     approach:
-      '12 OWASP-aligned scanning modules (SQLi, XSS, CSRF and more), a custom MVC framework, confidence scoring and background scanning.',
+      'A PHP application runs 12 OWASP-aligned checks in the background and assigns each finding a confidence score for review.',
     result: '',
     myRole: '',
     stack: ['PHP 8', 'MySQL'],
@@ -235,9 +238,9 @@ export const certifications = [
 
 export const about = {
   title: "Hi, I'm Saketh.",
-  lead: "I'm a final-year B.Tech Computer Science student at KL University (CGPA 9.14) and a trainee at Calibo AI Academy.",
+  lead: "I'm Paramkusam Saketha Sreevatsa, a final-year computer science student at KL University and a trainee at Calibo AI Academy.",
   body:
-    'I work on machine learning and AI-powered applications: an adaptive learning platform with an AI tutor, a live interview practice app, and ML models for credit risk, churn and delivery operations. I like building things end to end, from cleaning the data to deploying the app.',
+    'I like working on the decisions behind an application. In LuminaLearn, that means choosing a hint that helps a student keep going. In my telecom project, it meant working out when a retention offer was worth its cost.',
   tools: ['Python', 'scikit-learn', 'pandas', 'LangChain', 'React', 'FastAPI', 'PostgreSQL', 'Power BI', 'Docker', 'AWS'],
   badge: 'Open to AI/ML and Data roles',
 }

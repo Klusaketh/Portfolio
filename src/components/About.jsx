@@ -7,7 +7,7 @@ export default function About() {
     <section className="section about" id={sections.about.id}>
       <figure className="about-card reveal">
         <span className="about-initial" aria-hidden="true">{profile.displayName.charAt(0)}</span>
-        <img src={photo} alt="" loading="lazy" decoding="async" />
+        <img src={photo} alt={profile.name} loading="lazy" decoding="async" />
         {isSet(about.badge) && <figcaption><i className="dot pulse" />{about.badge}</figcaption>}
       </figure>
       <div className="about-body reveal">

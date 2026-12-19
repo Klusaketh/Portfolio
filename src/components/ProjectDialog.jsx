@@ -52,8 +52,8 @@ export default function ProjectDialog({ project: p, source, onClose, still }) {
       onClick={e => { if (e.target === ref.current) dismiss(e) }}>
       <div className="detail-layout">
         <button className="circle close" aria-label="Close project" onClick={dismiss}>×</button>
-        <div className="detail-visual">
-          <Artwork project={p} />
+        <div className={isSet(p.image) ? "detail-visual evidence" : "detail-visual"}>
+          <Artwork project={p} detail />
           {isSet(p.badge) && <span>{p.badge}</span>}
         </div>
         <div className="work-body">
@@ -79,6 +79,11 @@ export default function ProjectDialog({ project: p, source, onClose, still }) {
               {isSet(p.live) && (
                 <a className="pill pill-accent" href={p.live} {...external}>
                   <ExternalIcon /> Live demo<span className="sr-only"> of {p.title}</span>
+                </a>
+              )}
+              {isSet(p.github) && isSet(p.notebook) && (
+                <a className="pill pill-accent" href={p.github + '/blob/main/' + p.notebook} {...external}>
+                  <ExternalIcon /> View notebook
                 </a>
               )}
               {isSet(p.github) && (
