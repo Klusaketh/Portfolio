@@ -6,11 +6,6 @@ import Artwork from './Artwork.jsx'
 export default function ProjectDialog({ project: p, source, onClose, still }) {
   const ref = useRef(null)
   const closing = useRef(false)
-  const steps = [
-    ['Problem', p.problem],
-    ['Approach', p.approach],
-    ['Result', p.result],
-  ].filter(([, text]) => isSet(text))
 
   function animate(exit) {
     const el = ref.current
@@ -23,7 +18,7 @@ export default function ProjectDialog({ project: p, source, onClose, still }) {
     return el.animate([
       { opacity: 0, transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')' },
       { opacity: 1, transform: 'none' },
-    ], { duration: exit ? 270 : 520, direction: exit ? 'reverse' : 'normal', easing: 'cubic-bezier(.2,.78,.18,1)' })
+    ], { duration: exit ? 220 : 350, direction: exit ? 'reverse' : 'normal', easing: 'cubic-bezier(.2,.78,.18,1)' })
   }
 
   useLayoutEffect(() => {
@@ -48,32 +43,23 @@ export default function ProjectDialog({ project: p, source, onClose, still }) {
   }
 
   return (
-    <dialog ref={ref} className="detail" aria-labelledby="detail-title" onCancel={dismiss}
+    <dialog ref={ref} className="detail" aria-labelledby="detail-title"
+      aria-describedby="detail-summary" onCancel={dismiss}
       onClick={e => { if (e.target === ref.current) dismiss(e) }}>
-      <div className="detail-layout">
+      <div className="detail-bar">
+        <span>{p.subtitle}</span>
         <button className="circle close" aria-label="Close project" onClick={dismiss}>×</button>
-        <div className={isSet(p.image) ? "detail-visual evidence" : "detail-visual"}>
-          <Artwork project={p} detail />
-          {isSet(p.badge) && <span>{p.badge}</span>}
-        </div>
+      </div>
+      <div className="detail-layout">
         <div className="work-body">
-          <div>
-            <h3 id="detail-title">{p.title}</h3>
-            {isSet(p.subtitle) && <p className="work-sub">{p.subtitle}</p>}
-          </div>
-          {steps.length > 0 && (
-            <ul className="steps">
-              {steps.map(([k, v]) => (
-                <li key={k}><b>{k}</b><span>{v}</span></li>
-              ))}
-            </ul>
-          )}
-          {isSet(p.myRole) && <p className="role"><b>My role</b>{p.myRole}</p>}
-          {p.stack.length > 0 && (
-            <ul className="chips" aria-label={`${p.title} tech stack`}>
-              {p.stack.map((t) => <li key={t}>{t}</li>)}
-            </ul>
-          )}
+          <h3 id="detail-title">{p.title}</h3>
+          <p id="detail-summary">{p.summary}</p>
+          {p.details.map(([heading, text]) => (
+            <div className="detail-section" key={heading}>
+              <h4>{heading}</h4>
+              <p>{text}</p>
+            </div>
+          ))}
           {(isSet(p.live) || isSet(p.github)) && (
             <div className="work-links">
               {isSet(p.live) && (
@@ -91,6 +77,19 @@ export default function ProjectDialog({ project: p, source, onClose, still }) {
                   <GitHubIcon /> Code<span className="sr-only"> for {p.title}</span>
                 </a>
               )}
+            </div>
+          )}
+        </div>
+        <div className="detail-media">
+          <div className="detail-visual">
+            <Artwork project={p} detail />
+          </div>
+          {p.stack.length > 0 && (
+            <div className="detail-tech">
+              <h4>Built with</h4>
+              <ul className="chips" aria-label="Technologies">
+                {p.stack.map(t => <li key={t}>{t}</li>)}
+              </ul>
             </div>
           )}
         </div>
