@@ -252,10 +252,6 @@ export const experience = [
     org: 'Calibo AI Academy',
     text: 'I use Python, SQL and Power BI to explore data, train models and present findings from telecom, retail, banking and healthcare case studies.',
   },
-  {
-    role: 'Assistant Supervisor',
-    text: 'I supervised a team of ten and guided their day-to-day work.',
-  },
 ]
 
 export const education = [
