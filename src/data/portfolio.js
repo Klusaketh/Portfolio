@@ -61,7 +61,7 @@ export const sections = {
 }
 
 // Scrolling strip under the hero.
-export const marquee = ['Machine Learning', 'Python', 'LangChain + RAG', 'React', 'FastAPI', 'Power BI', 'Data Analysis']
+export const marquee = ['Machine Learning', 'Python', 'LangChain + RAG', 'React', 'FastAPI', 'scikit-learn', 'Next.js']
 
 /**
  * Top projects, shown in this order. cover indexes the 2 by 3 artwork atlas, starting at zero.
@@ -231,7 +231,7 @@ export const projects = [
 ]
 
 export const skills = [
-  { group: 'Languages', items: ['Python', 'SQL', 'JavaScript', 'C'] },
+  { group: 'Languages', items: ['Python', 'SQL', 'JavaScript'] },
   {
     group: 'ML / AI',
     items: [
@@ -240,7 +240,6 @@ export const skills = [
     ],
   },
   { group: 'Web', items: ['React', 'Next.js', 'Node.js', 'Express', 'FastAPI', 'Streamlit'] },
-  { group: 'Data & BI', items: ['Power BI', 'Excel', 'PostgreSQL', 'MySQL'] },
   { group: 'Cloud & Tools', items: ['AWS', 'Docker', 'Git', 'GitHub', 'Jupyter', 'Render'] },
   { group: 'Fundamentals', items: ['DSA', 'OOP', 'DBMS', 'OS'] },
 ]

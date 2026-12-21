@@ -6,7 +6,6 @@ import { asset } from '../lib/utils.js'
 const marks = {
   'Python': 'python',
   'JavaScript': 'javascript',
-  'C': 'c',
   'scikit-learn': 'scikitlearn',
   'pandas': 'pandas',
   'NumPy': 'numpy',
@@ -19,10 +18,6 @@ const marks = {
   'Express': 'express',
   'FastAPI': 'fastapi',
   'Streamlit': 'streamlit',
-  'Power BI': 'powerbi',
-  'Excel': 'microsoftexcel',
-  'PostgreSQL': 'postgresql',
-  'MySQL': 'mysql',
   'AWS': 'amazonwebservices',
   'Docker': 'docker',
   'Git': 'git',
