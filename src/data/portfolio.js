@@ -89,7 +89,7 @@ export const projects = [
     ],
     stack: ['Next.js', 'FastAPI', 'PostgreSQL', 'Redis', 'SQLAlchemy', 'Gemini', 'Docker'],
     github: 'https://github.com/Klusaketh/luminalearn',
-    live: '',
+    live: 'https://luminalearn-saketh.vercel.app/',
     image: 'projects/luminalearn.jpg',
     imageAlt: 'LuminaLearn voice tutor demonstration on the home page',
   },
