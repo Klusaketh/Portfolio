@@ -61,7 +61,7 @@ export const sections = {
 }
 
 // Scrolling strip under the hero.
-export const marquee = ['Machine Learning', 'Python', 'LangChain + RAG', 'React', 'FastAPI', 'scikit-learn', 'Next.js']
+export const marquee = ['Machine Learning', 'Python', 'Generative AI', 'RAG', 'React', 'FastAPI', 'scikit-learn', 'Next.js']
 
 /**
  * Top projects, shown in this order. cover indexes the 2 by 3 artwork atlas, starting at zero.
@@ -80,14 +80,14 @@ export const projects = [
     problem: 'A complete solution can take the learning out of a coding exercise. Students need a useful next step.',
     flow: [
       ['Next.js', 'Accept a spoken question, text or Python code.'],
-      ['FastAPI + Gemini', 'Choose one of four tutor specialists and return a guiding question.'],
+      ['FastAPI + RAG', 'Retrieve relevant course material with keyword and vector search, then route the question to one of four tutor specialists.'],
       ['Learning dashboard', 'Update topic mastery after quizzes with Bayesian knowledge tracing.'],
     ],
     details: [
       ['A tutoring example', 'If a countdown function keeps calling itself, the tutor asks what should happen at zero and whether the code ever reaches it.'],
       ['My role', 'I led a team of four and built the AI tutor and student dashboard. The dashboard tracks progress by topic after each quiz.'],
     ],
-    stack: ['Next.js', 'FastAPI', 'PostgreSQL', 'Redis', 'SQLAlchemy', 'Gemini', 'Docker'],
+    stack: ['Next.js', 'FastAPI', 'PostgreSQL', 'Redis', 'SQLAlchemy', 'RAG', 'Docker'],
     github: 'https://github.com/Klusaketh/luminalearn',
     live: 'https://luminalearn-saketh.vercel.app/',
     image: 'projects/luminalearn.jpg',
@@ -103,7 +103,7 @@ export const projects = [
     problem: 'A single interview score leaves candidates guessing what to practise next.',
     flow: [
       ['React', 'Capture a spoken or typed answer in one of nine tracks.'],
-      ['Node.js + Express', 'Check key concepts or answer structure, with optional OpenAI feedback.'],
+      ['Node.js + Express', 'Check key concepts or answer structure, with optional AI feedback.'],
       ['Revision queue', 'Return question-level feedback and schedule weak answers for practice.'],
     ],
     details: [
@@ -133,7 +133,7 @@ export const projects = [
       ['Availability', 'The dashboard checks bookings and maintenance dates before showing a vehicle as available. Staff can review suggested vehicles and prices.'],
       ['Preventing double bookings', 'If two staff members try to reserve the same vehicle for overlapping dates, PostgreSQL blocks the second booking.'],
     ],
-    stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Gemini', 'Tailwind CSS'],
+    stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Tailwind CSS'],
     github: 'https://github.com/Klusaketh/RIDO',
     live: 'https://rido-rentals.vercel.app/',
     image: 'projects/rido.webp',
@@ -148,11 +148,11 @@ export const projects = [
     problem: 'Analysts need a consistent way to decide which applications deserve a closer look.',
     flow: [
       ['Application data', 'Compare income, fixed payments and credit score.'],
-      ['Logistic regression', 'Estimate risk using a model trained on 12,000 applications.'],
+      ['Risk scoring', 'Estimate risk using a model trained on 12,000 applications.'],
       ['Analyst review', 'Use the cutoff to flag applications for human review.'],
     ],
     details: [
-      ['How it works', 'The engine combines a logistic regression model trained on 12,000 applications with a credit score check. It also compares fixed monthly payments with income.'],
+      ['How it works', 'The engine combines a model trained on 12,000 applications with a credit score check. It also compares fixed monthly payments with income.'],
       ['Review and fairness', 'I tested how the cutoff changed which applications the tool flagged for review. I also compared outcomes across gender groups.'],
     ],
     stack: ['Python', 'scikit-learn', 'pandas'],
@@ -233,12 +233,13 @@ export const projects = [
 export const skills = [
   { group: 'Languages', items: ['Python', 'SQL', 'JavaScript'] },
   {
-    group: 'ML / AI',
+    group: 'AI/ML',
     items: [
-      'scikit-learn', 'pandas', 'NumPy', 'Matplotlib', 'Regression', 'Classification', 'EDA',
-      'Time-series forecasting (SARIMA)', 'LangChain', 'RAG', 'ChromaDB', 'Gemini API', 'OpenAI API',
+      'scikit-learn', 'pandas', 'NumPy', 'Matplotlib', 'EDA', 'Feature Engineering',
+      'Random Forest', 'Model Evaluation', 'Threshold Optimization',
     ],
   },
+  { group: 'Generative AI', items: ['RAG', 'Hybrid Retrieval', 'Agent Routing'] },
   { group: 'Web', items: ['React', 'Next.js', 'Node.js', 'Express', 'FastAPI', 'Streamlit'] },
   { group: 'Cloud & Tools', items: ['AWS', 'Docker', 'Git', 'GitHub', 'Jupyter', 'Render'] },
   { group: 'Fundamentals', items: ['DSA', 'OOP', 'DBMS', 'OS'] },
