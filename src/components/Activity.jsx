@@ -51,7 +51,7 @@ export default function Activity() {
     return () => { watch.disconnect(); controller.abort() }
   }, [])
   return (
-    <a ref={panel} className="activity reveal" href={contact.github} {...external}>
+    <a ref={panel} className="activity" href={contact.github} {...external}>
       <span className="activity-title"><GitHubIcon width="24" height="24" /> GitHub contributions <ExternalIcon /></span>
       <Calendar grid={live || saved} />
       <span className="activity-foot">
