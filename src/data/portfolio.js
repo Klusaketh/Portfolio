@@ -14,8 +14,8 @@ export const site = {
   description:
     'Paramkusam Saketha Sreevatsa (Saketh): aspiring AI/ML engineer and B.Tech CSE student at KL University. ML models, AI-powered web apps and data projects.',
   // Full public URL of the deployed site, ending with a slash. Change it if you move to Vercel.
-  url: 'https://klusaketh.github.io/Portfolio/',
-  ogImage: 'og-image.jpg',
+  url: 'https://sakethsreevatsa.vercel.app/',
+  ogImage: 'og-image.jpg?v=projects',
 }
 
 export const profile = {
@@ -33,10 +33,9 @@ export const profile = {
 export const hero = {
   tag: 'Final-year CSE student',
   greeting: "Hi, I'm Saketh.",
-  lead: 'I am an aspiring',
+  lead: 'Aspiring',
   // One calendar page each. Keep them short enough for a phone.
-  roles: ['AI/ML Engineer', 'Data Scientist', 'GenAI Developer', 'Web Developer'],
-  strip: ['Open to AI/ML and Data roles', 'KL University, Vijayawada'],
+  roles: ['AI/ML Engineer', 'Data Scientist', 'GenAI Developer'],
 }
 
 export const contact = {
@@ -47,64 +46,17 @@ export const contact = {
 }
 
 export const sections = {
-  work: { id: 'work', title: 'Open a door, see my work' },
+  work: { id: 'work', title: 'Projects' },
   story: { id: 'story', nav: 'My story', title: "Let's go back in time." },
   contact: { id: 'contact', nav: 'Contact' },
 }
 
-/**
- * The doors. Each one opens a room (its own page) with the projects whose room matches the id.
- * plate: two short lines on the brass sign. color: the door. points: shown beside the door on hover.
- */
-export const rooms = [
-  {
-    id: 'ai-products',
-    nav: 'AI Products',
-    plate: ['AI', 'Builder'],
-    color: '#2767a8',
-    kicker: 'Tutors and interview practice',
-    points: ['Tutoring with RAG', 'Voice and text input', 'Routing to four tutor specialists', 'Topic mastery tracking', 'Question-level feedback'],
-    intro: 'AI tools for students and job seekers. They guide people to the next step and show them what to practise.',
-  },
-  {
-    id: 'machine-learning',
-    nav: 'Machine Learning',
-    plate: ['ML', 'Engineer'],
-    color: '#5b5068',
-    kicker: 'Models for business decisions',
-    points: ['Credit risk scoring', 'Customer churn prediction', 'Threshold optimization', 'Cost comparison', 'Fairness checks'],
-    intro: 'Models that help teams decide. I look at what each wrong prediction costs before choosing a cutoff.',
-  },
-  {
-    id: 'full-stack',
-    nav: 'Full Stack',
-    plate: ['Web', 'Developer'],
-    color: '#83b584',
-    kicker: 'From database to dashboard',
-    points: ['React and TypeScript', 'FastAPI services', 'PostgreSQL booking rules', 'PHP and MySQL', 'OWASP-aligned checks'],
-    intro: 'Web applications built end to end, from the rules in the database to the screen people use.',
-  },
-  {
-    id: 'hackathon',
-    nav: 'Hackathon',
-    plate: ['Hack', 'Horizon'],
-    color: '#c8622c',
-    kicker: 'Built with a team',
-    points: ['Delivery predictions', 'scikit-learn model', 'Streamlit dashboard'],
-    intro: 'A delivery dashboard our team built for operations managers at Hack Horizon.',
-  },
-]
-
-/**
- * Projects, shown in this order inside each room. room: a door id from above. cover indexes the 2 by 3 artwork atlas, starting at zero.
- * color: the small initial tile on the card.
- * image: screenshot inside /public (e.g. 'projects/luminalearn.webp'), '' to show the cover illustration.
- * summary appears first in the dialog. details contains short [heading, text] pairs.
- */
 export const projects = [
   {
     title: 'LuminaLearn AI',
-    room: 'ai-products',
+    id: 'luminalearn',
+    brief: 'A coding tutor that guides students with questions.',
+    featured: true,
     subtitle: 'Adaptive learning',
     color: '#ff7a1a',
     cover: 0,
@@ -127,7 +79,9 @@ export const projects = [
   },
   {
     title: 'PrepWise AI',
-    room: 'ai-products',
+    id: 'prepwise',
+    brief: 'Voice and text interviews with feedback on each answer.',
+    featured: true,
     subtitle: 'Interview practice',
     color: '#e11d2e',
     cover: 1,
@@ -149,8 +103,10 @@ export const projects = [
     imageAlt: 'PrepWise interview practice home page with a sample frontend interview',
   },
   {
-    title: 'RIDO',
-    room: 'full-stack',
+    title: 'RIDO Rentals',
+    id: 'rido',
+    brief: 'Vehicle availability, bookings and payments.',
+    featured: true,
     subtitle: 'Vehicle rental management',
     color: '#4f46e5',
     cover: 2,
@@ -171,30 +127,9 @@ export const projects = [
     image: 'projects/rido.webp',
   },
   {
-    title: 'Credit Pre-Screening Engine',
-    room: 'machine-learning',
-    subtitle: 'Loan application review',
-    color: '#2f6b4f',
-    cover: 3,
-    summary: 'This tool helps loan analysts prioritise applications for review based on credit scores and the ability to repay.',
-    problem: 'Analysts need a consistent way to decide which applications deserve a closer look.',
-    flow: [
-      ['Application data', 'Compare income, fixed payments and credit score.'],
-      ['Risk scoring', 'Estimate risk using a model trained on 12,000 applications.'],
-      ['Analyst review', 'Use the cutoff to flag applications for human review.'],
-    ],
-    details: [
-      ['How it works', 'The engine combines a model trained on 12,000 applications with a credit score check. It also compares fixed monthly payments with income.'],
-      ['Review and fairness', 'I tested how the cutoff changed which applications the tool flagged for review. I also compared outcomes across gender groups.'],
-    ],
-    stack: ['Python', 'scikit-learn', 'pandas'],
-    github: '',
-    live: '',
-    image: '',
-  },
-  {
-    title: 'Telecom Churn & Threshold Optimization',
-    room: 'machine-learning',
+    title: 'Telecom Churn Prediction',
+    id: 'churn',
+    brief: 'A 0.43 cutoff reduced estimated test costs by $1,800.',
     subtitle: 'Customer retention',
     color: '#4f9be8',
     summary: 'The model predicts which customers are likely to leave a telecom provider and helps the team target retention offers.',
@@ -216,8 +151,32 @@ export const projects = [
     notebook: 'logisticregression.ipynb',
   },
   {
+    title: 'Credit Pre-Screening Engine',
+    id: 'credit',
+    brief: 'Review credit scores and repayment capacity.',
+    subtitle: 'Loan application review',
+    color: '#2f6b4f',
+    cover: 3,
+    summary: 'This tool helps loan analysts prioritise applications for review based on credit scores and the ability to repay.',
+    problem: 'Analysts need a consistent way to decide which applications deserve a closer look.',
+    flow: [
+      ['Application data', 'Compare income, fixed payments and credit score.'],
+      ['Risk scoring', 'Estimate risk using a model trained on 12,000 applications.'],
+      ['Analyst review', 'Use the cutoff to flag applications for human review.'],
+    ],
+    details: [
+      ['How it works', 'The engine combines a model trained on 12,000 applications with a credit score check. It also compares fixed monthly payments with income.'],
+      ['Review and fairness', 'I tested how the cutoff changed which applications the tool flagged for review. I also compared outcomes across gender groups.'],
+    ],
+    stack: ['Python', 'pandas', 'scikit-learn'],
+    github: '',
+    live: '',
+    image: '',
+  },
+  {
     title: 'Quick-Commerce Delivery Intelligence',
-    room: 'hackathon',
+    id: 'delivery',
+    brief: 'A dashboard for reviewing delivery predictions.',
     subtitle: 'Hack Horizon · Delivery operations',
     color: '#c2410c',
     cover: 4,
@@ -232,14 +191,15 @@ export const projects = [
       ['Solution', 'We connected a scikit-learn model to a Streamlit dashboard.'],
       ['Outcome', 'Managers can review predictions in their browser without running Python themselves.'],
     ],
-    stack: ['Python', 'scikit-learn', 'Streamlit'],
+    stack: ['Streamlit', 'Python', 'scikit-learn'],
     github: '',
     live: '',
     image: '',
   },
   {
     title: 'NETRUNNER',
-    room: 'full-stack',
+    id: 'netrunner',
+    brief: '12 web security checks based on OWASP guidance.',
     subtitle: 'Web security',
     color: '#334155',
     cover: 5,

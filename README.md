@@ -17,9 +17,9 @@ Run `npm run build` and `npm run preview` to check the production build. GitHub 
 
 ## Content and assets
 
-Edit `src/data/portfolio.js` for profile details, links, doors, projects, skills, story and site metadata. Empty links and bracketed placeholders are hidden. Use paths relative to `public/` without a leading slash.
+Edit `src/data/portfolio.js` for profile details, links, projects, skills, story and site metadata. Empty links and bracketed placeholders are hidden. Use paths relative to `public/` without a leading slash.
 
-- `rooms` defines the doors. Each project's `room` puts it behind one of them. Rooms have their own address, such as `#/machine-learning`.
+- Give each project a unique `id` for direct links. Set `featured: true` for the three screenshot cards. Quick view lists all projects.
 - `public/photo/saketh.webp` is the black and white portrait. `saketh-color.webp` is a tinted copy with the same size and crop, revealed by the pointer. Replace both together, and update the preload in `index.html` if the filename changes.
 - Project cards show a screenshot when `image` is set. Otherwise `cover` selects one of six illustrations in `public/projects/covers.webp`, numbered 0–5 from the top left in reading order.
 - `public/og-image.jpg` is the 1200 × 630 social preview. Refresh it when the hero design changes.
@@ -28,11 +28,11 @@ Edit `src/data/portfolio.js` for profile details, links, doors, projects, skills
 ## Interaction checks
 
 - Pull the lamp cord down, click it, or press Enter on it. Each switches between light and dark, and the choice persists when storage is available. On small screens the menu has the same switch.
-- Hover a door to see what is inside, then click to walk through. "Back to the doors" returns to the same door. Check the browser's back and forward buttons too.
-- Check that cards in a room stack while scrolling, including cards taller than the screen.
+- Switch between Grid and Quick view. Both should list every project and preserve direct demo and source links.
+- Open a project by hash and check that the header does not cover the title.
 - Open a case study and the ability card. Close each with Escape, the close button or the backdrop.
-- Pause the role calendar. Reduced motion preferences disable automatic motion, the door zoom and transitions.
-- Check the menu, doors, story and contact links in portrait and landscape.
+- Pause the role calendar. Reduced motion preferences disable automatic motion and transitions.
+- Check the menu, projects, story and contact links in portrait and landscape.
 
 ## Portfolio maintenance
 

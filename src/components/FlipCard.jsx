@@ -9,7 +9,7 @@ export default function FlipCard({ items, reduced }) {
   const stopped = paused || reduced || hover
   useEffect(() => {
     if (stopped) return
-    const timer = setInterval(() => { if (!document.hidden) setTurn(n => n + 1) }, 2800)
+    const timer = setInterval(() => { if (!document.hidden) setTurn(n => n + 1) }, 4500)
     return () => clearInterval(timer)
   }, [stopped])
   const index = turn % items.length

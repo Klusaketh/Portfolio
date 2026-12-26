@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { closing, contact, profile, rooms, sections } from '../data/portfolio.js'
+import { closing, contact, profile, projects, sections } from '../data/portfolio.js'
 import { asset, external, isSet } from '../lib/utils.js'
 import { useLocalTime } from '../hooks/useLocalTime.js'
 import { ArrowIcon, CopyIcon, DownloadIcon, GitHubIcon, LinkedInIcon, RightIcon } from './Icons.jsx'
 
-export default function Contact({ inRoom, onRoom, onSection, onSkills }) {
+export default function Contact({ onSkills }) {
   const { time } = useLocalTime()
   const [status, setStatus] = useState('')
   const [copied, setCopied] = useState('')
@@ -31,9 +31,8 @@ export default function Contact({ inRoom, onRoom, onSection, onSkills }) {
     { label: 'Email', value: contact.email, href: 'mailto:' + contact.email },
     { label: 'Phone', value: contact.phone, href: 'tel:' + contact.phone?.replaceAll(' ', '') },
   ]
-  const go = action => e => { e.preventDefault(); action() }
   return (
-    <footer className={'contact' + (inRoom ? ' in-room' : '')} id={sections.contact.id}>
+    <footer className="contact" id={sections.contact.id}>
       <p className="tag"><i className="dot pulse" />{closing.tag}</p>
       <h2 className="contact-title">{closing.title[0]}<br /><span>{closing.title[1]}</span></h2>
       <div className="contact-main">
@@ -70,13 +69,13 @@ export default function Contact({ inRoom, onRoom, onSection, onSkills }) {
       <div className="footer-links">
         <div>
           <h3>Work</h3>
-          <ul>{rooms.map(r => <li key={r.id}><a href={'#/' + r.id} onClick={go(() => onRoom(r))}>{r.nav}</a></li>)}</ul>
+          <ul>{projects.filter(p => p.featured).map(p => <li key={p.id}><a href={'#' + p.id}>{p.title}</a></li>)}</ul>
         </div>
         <div>
           <h3>Navigate</h3>
           <ul>
-            <li><a href="#top" onClick={go(() => onSection('top'))}>Home</a></li>
-            <li><a href={'#' + sections.story.id} onClick={go(() => onSection(sections.story.id))}>{sections.story.nav}</a></li>
+            <li><a href="#top">Home</a></li>
+            <li><a href={'#' + sections.story.id}>{sections.story.nav}</a></li>
             <li><button onClick={onSkills} aria-haspopup="dialog">Skills</button></li>
           </ul>
         </div>

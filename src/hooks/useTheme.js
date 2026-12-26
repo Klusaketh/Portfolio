@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 
-const chrome = { light: '#f3ebdd', dark: '#18222a' }
+const chrome = { light: '#fbf6ee', dark: '#18222a' }
 
 export function useTheme() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
