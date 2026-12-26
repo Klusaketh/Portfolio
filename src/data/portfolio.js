@@ -164,22 +164,6 @@ export const projects = [
     live: '',
     image: '',
   },
-  {
-    title: 'NETRUNNER',
-    subtitle: 'Web vulnerability scanner',
-    badge: '',
-    color: '#334155',
-    thumbWord: 'NETRUNNER',
-    problem: '',
-    approach:
-      '12 OWASP-aligned scanning modules (SQLi, XSS, CSRF and more), a custom MVC framework, confidence scoring and background scanning.',
-    result: '',
-    myRole: '',
-    stack: ['PHP 8', 'MySQL'],
-    github: '[NETRUNNER_REPO_URL]',
-    live: '',
-    image: '',
-  },
 ]
 
 export const skills = [
