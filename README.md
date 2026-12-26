@@ -27,13 +27,14 @@ Edit `src/data/portfolio.js` for profile details, links, doors, projects, skills
 
 ## Interaction checks
 
-- Use Theme in the header to select Midnight, Ember, Redline, Meadow, Viridia or Ivory. Check reload, keyboard selection, Escape, touch and reduced motion. The hero portrait stays monochrome.
+- Pull down or tap the cord at the top. The bottom colour wheel advances the same sequence of Midnight, Ember, Redline, Meadow, Viridia and Ivory. Check that one gesture advances only once and the selection survives a reload.
+- Scroll down to reveal the floating navigation. On narrow screens swipe the links horizontally or use the arrow. The home and palette controls stay in reach.
 - Use View All Projects to browse the full list. Opening a case study and closing it should return to the same project.
 - Hover a door to see what is inside, then click to walk through. "Back to the doors" returns to the same door. Check the browser's back and forward buttons too.
 - Check that cards in a room stack while scrolling, including cards taller than the screen.
 - Open a case study and the ability card. Close each with Escape, the close button or the backdrop.
 - Pause the role calendar. Reduced motion preferences disable automatic motion, the door zoom and transitions.
-- Check the menu, doors, story and contact links in portrait and landscape.
+- Check the bottom navigation, doors, story and contact links in portrait and landscape.
 
 ## Portfolio maintenance
 

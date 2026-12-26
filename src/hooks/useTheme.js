@@ -1,9 +1,8 @@
 import { useLayoutEffect, useState } from 'react'
-import { flushSync } from 'react-dom'
 
-export const themes = ['midnight', 'ember', 'redline', 'meadow', 'viridia', 'ivory']
+const themes = ['midnight', 'ember', 'redline', 'meadow', 'viridia', 'ivory']
 
-export function useTheme(reduced) {
+export function useTheme() {
   const root = document.documentElement
   const [theme, setTheme] = useState(() =>
     themes.includes(root.dataset.palette) ? root.dataset.palette : themes[0]
@@ -11,19 +10,14 @@ export function useTheme(reduced) {
 
   useLayoutEffect(() => {
     root.dataset.palette = theme
+    try { localStorage.setItem('palette', theme) } catch { /* Private browsing. */ }
     document.querySelector('meta[name="theme-color"]').content =
       getComputedStyle(root).getPropertyValue('--chrome').trim()
   }, [root, theme])
 
-  function choose(name) {
-    if (!themes.includes(name) || name === theme) return
-    function apply() {
-      flushSync(() => setTheme(name))
-      try { localStorage.setItem('palette', name) } catch { /* Private browsing. */ }
-    }
-    if (reduced || !document.startViewTransition) apply()
-    else document.startViewTransition(apply)
+  function next() {
+    setTheme(current => themes[(themes.indexOf(current) + 1) % themes.length])
   }
 
-  return [theme, choose]
+  return [theme, next]
 }

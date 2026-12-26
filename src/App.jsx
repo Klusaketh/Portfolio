@@ -11,7 +11,8 @@ import Room from './components/Room.jsx'
 import AbilityCard from './components/AbilityCard.jsx'
 import ProjectIndex from './components/ProjectIndex.jsx'
 import ProjectDialog from './components/ProjectDialog.jsx'
-import ToTop from './components/ToTop.jsx'
+import Dock from './components/Dock.jsx'
+import PullCord from './components/PullCord.jsx'
 
 // Rooms live at #/room-id, so every page works on static hosting and can be shared.
 function readRoom() {
@@ -21,7 +22,7 @@ function readRoom() {
 
 export default function App() {
   const reduced = useReducedMotion()
-  const [theme, chooseTheme] = useTheme(reduced)
+  const [theme, nextTheme] = useTheme()
   // section: where to land on the home page. from: the room we just left, so its door can close behind us.
   const [view, setView] = useState(() => ({ room: readRoom(), section: null, from: null }))
   const [detail, setDetail] = useState(null)
@@ -105,8 +106,11 @@ export default function App() {
         e.preventDefault()
         document.getElementById('main').focus()
       }}>Skip to content</a>
-      <Header room={view.room} theme={theme} onTheme={chooseTheme}
-        onRoom={goRoom} onSection={goSection} onSkills={() => setCard(true)} />
+      <Header onSection={goSection} />
+      <PullCord theme={theme} onPull={nextTheme} reduced={reduced} />
+      <Dock room={view.room} theme={theme} onNext={nextTheme} onRoom={goRoom}
+        onSection={goSection} onSkills={() => setCard(true)} />
+      <span role="status" className="sr-only">Current theme: {theme}</span>
       <main id="main" tabIndex={-1}>
         {view.room ? (
           <Room key={view.room.id} room={view.room} reduced={reduced} onOpen={openProject}
@@ -120,7 +124,6 @@ export default function App() {
         )}
       </main>
       <Contact inRoom={!!view.room} onRoom={goRoom} onSection={goSection} onSkills={() => setCard(true)} />
-      <ToTop />
       <div className="curtain" ref={curtain} aria-hidden="true" />
       {card && <AbilityCard reduced={reduced} onClose={() => setCard(false)} />}
       {indexOpen && <ProjectIndex onOpen={openProject} onClose={() => setIndexOpen(false)} />}
