@@ -17,25 +17,26 @@ Run `npm run build` and `npm run preview` to check the production build. GitHub 
 
 ## Content and assets
 
-Edit `src/data/portfolio.js` for profile details, links, projects, skills, experience, education and site metadata. Empty links and bracketed placeholders are hidden. Use paths relative to `public/` without a leading slash.
+Edit `src/data/portfolio.js` for profile details, links, doors, projects, skills, story and site metadata. Empty links and bracketed placeholders are hidden. Use paths relative to `public/` without a leading slash.
 
-- The hero and About section share `public/photo/saketh.webp`, a transparent portrait. Update the image preload in `index.html` if the filename changes.
-- The detail view uses a screenshot when `image` is set. In the gallery, `cover` selects one of six illustrations in `public/projects/covers.webp`, numbered 0–5 from the top left in reading order. A project can also show a metric and link to its source notebook.
+- `rooms` defines the doors. Each project's `room` puts it behind one of them. Rooms have their own address, such as `#/machine-learning`.
+- `public/photo/saketh.webp` is the black and white portrait. `saketh-color.webp` is a tinted copy for the skills card. Replace both together, and update the preload in `index.html` if the filename changes.
+- Project cards show a screenshot when `image` is set. Otherwise `cover` selects one of six illustrations in `public/projects/covers.webp`, numbered 0–5 from the top left in reading order.
 - `public/og-image.jpg` is the 1200 × 630 social preview. Refresh it when the hero design changes.
-- Archivo is served locally. Its license is in `public/fonts/archivo-OFL.txt`.
+- Onest and JetBrains Mono are served locally. Their licenses are in `public/fonts`.
 
 ## Interaction checks
 
-- Select a gallery card or list entry to open its project. Close with Escape, the close button or the backdrop.
-- Try a horizontal swipe starting on a card and another starting between cards. Both should rotate the gallery. Vertical touch gestures should scroll the page.
-- Use the previous and next controls or arrow keys with focus in the gallery. Check wraparound and switch to List for direct access to all projects.
-- Pause motion from the hero or pause gallery rotation separately. Reduced motion preferences disable automatic motion and transitions.
-- Cycle through Midnight, Ember, Redline, Meadow and Viridia. The choice persists when storage is available.
-- Check the compact menu, portrait, project controls, email and phone links, copy buttons and bottom navigation in portrait and landscape.
+- Use Theme in the header to select Midnight, Ember, Redline, Meadow, Viridia or Ivory. Check reload, keyboard selection, Escape, touch and reduced motion. The hero portrait stays monochrome.
+- Use View All Projects to browse the full list. Opening a case study and closing it should return to the same project.
+- Hover a door to see what is inside, then click to walk through. "Back to the doors" returns to the same door. Check the browser's back and forward buttons too.
+- Check that cards in a room stack while scrolling, including cards taller than the screen.
+- Open a case study and the ability card. Close each with Escape, the close button or the backdrop.
+- Pause the role calendar. Reduced motion preferences disable automatic motion, the door zoom and transitions.
+- Check the menu, doors, story and contact links in portrait and landscape.
 
 ## Portfolio maintenance
 
-- Replace `public/resume/Saketh-Resume.pdf` when the resume changes. The view and download buttons share one file. The WhatsApp destination comes from the contact phone number.
-- Each project includes a short summary, a problem, key details and a three-step architecture flow. The first two previews render the original landing components from LuminaLearn and PrepWise. RIDO uses its dashboard screenshot and Telecom uses the original notebook chart. The other three use illustrations.
+- Replace `public/resume/Saketh-Resume.pdf` when the resume changes. All resume buttons share one file. The WhatsApp destination comes from the contact phone number.
 - The GitHub activity panel reads numeric levels from the public daily contribution SVG in Klusaketh/Klusaketh. A saved grid from the same source is shown when unavailable. No token is needed.
 - Skills and WhatsApp marks in `public/skills.svg` are from [Simple Icons](https://simpleicons.org/) v13 and v11 (CC0). Trademarks belong to their respective owners.

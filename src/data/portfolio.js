@@ -16,32 +16,27 @@ export const site = {
   // Full public URL of the deployed site, ending with a slash. Change it if you move to Vercel.
   url: 'https://klusaketh.github.io/Portfolio/',
   ogImage: 'og-image.jpg',
-  // Starting colour palette: 'midnight', 'ember', 'redline', 'meadow' or 'viridia'.
-  defaultPalette: 'midnight',
 }
 
 export const profile = {
   name: 'Paramkusam Saketha Sreevatsa',
   displayName: 'Saketh',
-  giantWord: 'SAKETH', // the huge word behind your photo
   headline: 'Aspiring AI/ML Engineer | B.Tech CSE, KL University',
-  tagline:
-    'I build AI tutors, interview tools and machine learning models for business decisions.',
-  statusChip: 'Open to AI/ML and Data roles',
-  // Your photo with the background removed (transparent PNG works best), e.g. 'photo/saketh.png'.
-  // While this is a placeholder, the illustrated figure (public/me.svg) is shown instead.
+  // Your photo with the background removed. While this is a placeholder, public/me.svg is shown instead.
   photo: 'photo/saketh.webp',
-  resumePdf: 'resume/Saketh-Resume.pdf', // e.g. 'resume/Saketh_Resume.pdf'
+  // Separate image for the skills card. The hero always uses the monochrome portrait.
+  photoColor: 'photo/saketh-color.webp',
+  resumePdf: 'resume/Saketh-Resume.pdf',
+  timeZone: 'Asia/Kolkata',
 }
 
 export const hero = {
-  eyebrow: ['B.Tech CSE', 'KL University', 'Class of 2027'],
-  role: ['Aspiring', 'AI/ML', 'Engineer'],
-  roleNote: 'Trainee at Calibo AI Academy.',
-  stats: [
-    { label: 'Status', value: 'Open to roles', live: true },
-  ],
-  card: { lines: ['Hiring for AI/ML', 'or Data roles?'], small: "Let's talk" },
+  tag: 'Final-year CSE student',
+  greeting: "Hi, I'm Saketh.",
+  lead: 'I am an aspiring',
+  // One calendar page each. Keep them short enough for a phone.
+  roles: ['AI/ML Engineer', 'Data Scientist', 'GenAI Developer', 'Web Developer'],
+  strip: ['Open to AI/ML and Data roles', 'KL University, Vijayawada'],
 }
 
 export const contact = {
@@ -51,30 +46,68 @@ export const contact = {
   github: 'https://github.com/Klusaketh',
 }
 
-// Navbar / floating dock labels and section headings.
 export const sections = {
-  projects: { id: 'work', nav: 'Work', tag: 'Top projects', title: 'Selected work' },
-  skills: { id: 'skills', nav: 'Skills', tag: 'Skills', title: ['What I', 'work with'] },
-  journey: { id: 'journey', nav: 'Journey', tag: 'Journey', title: ['Experience', '& education'] },
-  about: { id: 'about', nav: 'About', tag: 'About' },
-  contact: { id: 'contact', nav: 'Contact', tag: 'Contact', title: ["Let's work", 'together'] },
+  work: { id: 'work', title: 'Open a door, see my work' },
+  story: { id: 'story', nav: 'My story', title: "Let's go back in time." },
+  contact: { id: 'contact', nav: 'Contact' },
 }
 
-// Scrolling strip under the hero.
-export const marquee = ['Machine Learning', 'Python', 'Generative AI', 'RAG', 'React', 'FastAPI', 'scikit-learn', 'Next.js']
+/**
+ * The doors. Each one opens a room (its own page) with the projects whose room matches the id.
+ * plate: two short lines on the brass sign. color: the door. points: shown beside the door on hover.
+ */
+export const rooms = [
+  {
+    id: 'ai-products',
+    nav: 'AI Products',
+    plate: ['AI', 'Builder'],
+    color: '#2767a8',
+    kicker: 'Tutors and interview practice',
+    points: ['Tutoring with RAG', 'Voice and text input', 'Routing to four tutor specialists', 'Topic mastery tracking', 'Question-level feedback'],
+    intro: 'AI tools for students and job seekers. They guide people to the next step and show them what to practise.',
+  },
+  {
+    id: 'machine-learning',
+    nav: 'Machine Learning',
+    plate: ['ML', 'Engineer'],
+    color: '#5b5068',
+    kicker: 'Models for business decisions',
+    points: ['Credit risk scoring', 'Customer churn prediction', 'Threshold optimization', 'Cost comparison', 'Fairness checks'],
+    intro: 'Models that help teams decide. I look at what each wrong prediction costs before choosing a cutoff.',
+  },
+  {
+    id: 'full-stack',
+    nav: 'Full Stack',
+    plate: ['Web', 'Developer'],
+    color: '#83b584',
+    kicker: 'From database to dashboard',
+    points: ['React and TypeScript', 'FastAPI services', 'PostgreSQL booking rules', 'Vehicle availability checks', 'Booking conflict prevention'],
+    intro: 'RIDO checks vehicle availability and prevents overlapping bookings, from the rental dashboard to the database.',
+  },
+  {
+    id: 'hackathon',
+    nav: 'Hackathon',
+    plate: ['Hack', 'Horizon'],
+    color: '#c8622c',
+    kicker: 'Built with a team',
+    points: ['Delivery predictions', 'scikit-learn model', 'Streamlit dashboard'],
+    intro: 'A delivery dashboard our team built for operations managers at Hack Horizon.',
+  },
+]
 
 /**
- * Top projects, shown in this order. cover indexes the 2 by 3 artwork atlas, starting at zero.
- * color: card colour when there is no screenshot. thumbWord: big word on that card.
- * image: screenshot inside /public (e.g. 'projects/luminalearn.webp'), '' for the coloured card.
+ * Projects, shown in this order inside each room. room: a door id from above. cover indexes the 2 by 3 artwork atlas, starting at zero.
+ * color: the small initial tile on the card.
+ * image: screenshot inside /public (e.g. 'projects/luminalearn.webp'), '' to show the cover illustration.
  * summary appears first in the dialog. details contains short [heading, text] pairs.
  */
 export const projects = [
   {
     title: 'LuminaLearn AI',
+    brief: 'A coding tutor that guides students with questions and lets them run Python.',
+    room: 'ai-products',
     subtitle: 'Adaptive learning',
     color: '#ff7a1a',
-    thumbWord: 'LuminaLearn AI',
     cover: 0,
     summary: 'LuminaLearn helps students solve coding problems through guided questions. They can ask for help by voice or text and run Python code in the browser.',
     problem: 'A complete solution can take the learning out of a coding exercise. Students need a useful next step.',
@@ -95,9 +128,10 @@ export const projects = [
   },
   {
     title: 'PrepWise AI',
+    brief: 'Mock interviews with feedback on spoken or typed answers.',
+    room: 'ai-products',
     subtitle: 'Interview practice',
     color: '#e11d2e',
-    thumbWord: 'PrepWise AI',
     cover: 1,
     summary: 'PrepWise lets candidates practise mock interviews across nine tracks. They can speak or type an answer and see exactly what they missed.',
     problem: 'A single interview score leaves candidates guessing what to practise next.',
@@ -118,9 +152,10 @@ export const projects = [
   },
   {
     title: 'RIDO',
+    brief: 'Checks vehicle availability and prevents overlapping rental bookings.',
+    room: 'full-stack',
     subtitle: 'Vehicle rental management',
     color: '#4f46e5',
-    thumbWord: 'RIDO',
     cover: 2,
     summary: 'RIDO helps rental staff find an available vehicle, book it for a customer and manage the rental through payment and return.',
     problem: 'A vehicle can appear free while another employee books it or schedules maintenance.',
@@ -140,9 +175,10 @@ export const projects = [
   },
   {
     title: 'Credit Pre-Screening Engine',
+    brief: 'Prioritises loan applications using credit scores and repayment capacity.',
+    room: 'machine-learning',
     subtitle: 'Loan application review',
     color: '#2f6b4f',
-    thumbWord: 'Credit Screening',
     cover: 3,
     summary: 'This tool helps loan analysts prioritise applications for review based on credit scores and the ability to repay.',
     problem: 'Analysts need a consistent way to decide which applications deserve a closer look.',
@@ -162,10 +198,10 @@ export const projects = [
   },
   {
     title: 'Telecom Churn & Threshold Optimization',
+    brief: 'A 0.43 cutoff lowered estimated costs by $1,800 on the test set.',
+    room: 'machine-learning',
     subtitle: 'Customer retention',
     color: '#4f9be8',
-    thumbWord: 'Telecom Churn',
-    metric: '0.43',
     summary: 'The model predicts which customers are likely to leave a telecom provider and helps the team target retention offers.',
     problem: 'Retention offers cost money, but missing a customer who is about to leave can cost more.',
     flow: [
@@ -186,9 +222,10 @@ export const projects = [
   },
   {
     title: 'Quick-Commerce Delivery Intelligence',
+    brief: 'A dashboard for comparing delivery predictions across orders.',
+    room: 'hackathon',
     subtitle: 'Hack Horizon · Delivery operations',
     color: '#c2410c',
-    thumbWord: 'Delivery Intelligence',
     cover: 4,
     summary: 'Our hackathon team built a dashboard that lets operations managers review delivery predictions for quick-commerce orders.',
     problem: 'Operations staff need access to model predictions during daily planning.',
@@ -208,6 +245,7 @@ export const projects = [
   },
 ]
 
+// Shown on the ability card.
 export const skills = [
   { group: 'Languages', items: ['Python', 'SQL', 'JavaScript'] },
   {
@@ -223,35 +261,46 @@ export const skills = [
   { group: 'Fundamentals', items: ['DSA', 'OOP', 'DBMS', 'OS'] },
 ]
 
-// Experience, newest first. Placeholder dates/orgs are hidden.
-export const experience = [
+// Newest first. year is the big number; leave it out for current work and it shows this year.
+export const story = [
   {
-    role: 'Trainee',
+    when: 'Now',
+    title: 'AI and Data Science Trainee',
     org: 'Calibo AI Academy',
-    text: 'I use Python, SQL and Power BI to explore data, train models and present findings from telecom, retail, banking and healthcare case studies.',
+    points: [
+      'I use Python, SQL and Power BI to explore data, train models and present findings.',
+      'Case studies cover telecom, retail, banking and healthcare.',
+    ],
   },
-]
-
-export const education = [
   {
-    degree: 'B.Tech, Computer Science and Engineering',
-    school: 'KL University, Vijayawada',
-    years: '2023 – 2027',
+    when: 'Final year',
+    title: 'Team lead, LuminaLearn AI',
+    org: 'Capstone project, KL University',
+    points: [
+      'I led a team of four to build a tutor that guides students through coding problems one question at a time.',
+      'I built the AI tutor and the student dashboard.',
+    ],
+  },
+  {
+    year: '2023',
+    when: '2023 – 2027',
+    title: 'B.Tech, Computer Science and Engineering',
+    org: 'KL University, Vijayawada',
+    points: ['Where it started. I graduate in 2027.'],
   },
 ]
 
 export const about = {
-  title: "Hi, I'm Saketh.",
-  lead: "I build AI tools that help people learn, practise for interviews and make decisions with data.",
-  body: "I’m Paramkusam Saketha Sreevatsa, a final-year computer science student at KL University and a trainee at Calibo AI Academy. I led a team of four to build LuminaLearn, a tutor that guides students through coding problems one question at a time.",
-  badge: 'Open to AI/ML and data roles',
+  lead: 'I build AI tools that help people learn, practise for interviews and make decisions with data.',
   stats: [
     { value: projects.length, label: 'Projects' },
-    { value: 4, label: 'Team members' },
+    { value: 4, label: 'People on the LuminaLearn team' },
     { value: 22, label: 'Subjects in LuminaLearn' },
   ],
 }
 
-export const footer = {
-  note: 'Open to AI/ML and Data roles',
+export const closing = {
+  tag: 'Open to AI/ML and Data roles',
+  title: ['Hiring for AI/ML or Data?', "Let's talk."],
+  text: 'Email is the best way to reach me. My resume and code are here too.',
 }
