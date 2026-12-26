@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { contact, footer, profile, sections } from '../data/portfolio.js'
+import { closing, contact, profile, rooms, sections } from '../data/portfolio.js'
 import { asset, external, isSet } from '../lib/utils.js'
-import { ArrowIcon, CopyIcon, DownloadIcon, GitHubIcon, LinkedInIcon } from './Icons.jsx'
+import { useLocalTime } from '../hooks/useLocalTime.js'
+import { ArrowIcon, CopyIcon, DownloadIcon, GitHubIcon, LinkedInIcon, RightIcon } from './Icons.jsx'
 
-export default function Contact() {
+export default function Contact({ inRoom, onRoom, onSection, onSkills }) {
+  const { time } = useLocalTime()
   const [status, setStatus] = useState('')
   const [copied, setCopied] = useState('')
   const timer = useRef()
@@ -29,12 +31,20 @@ export default function Contact() {
     { label: 'Email', value: contact.email, href: 'mailto:' + contact.email },
     { label: 'Phone', value: contact.phone, href: 'tel:' + contact.phone?.replaceAll(' ', '') },
   ]
+  const go = action => e => { e.preventDefault(); action() }
   return (
-    <footer className="contact" id={sections.contact.id}>
-      <span className="tag reveal"><i className="dot" />{sections.contact.tag}</span>
+    <footer className={'contact' + (inRoom ? ' in-room' : '')} id={sections.contact.id}>
+      <p className="tag"><i className="dot pulse" />{closing.tag}</p>
+      <h2 className="contact-title">{closing.title[0]}<br /><span>{closing.title[1]}</span></h2>
       <div className="contact-main">
-        <h2 className="contact-title reveal">{sections.contact.title.join(' ')}</h2>
-        <div className="reach reveal">
+        <div className="contact-lead">
+          <p>{closing.text}</p>
+          <div className="hero-actions">
+            <a className="cta" href={'mailto:' + contact.email}>Email me <RightIcon /></a>
+            {isSet(profile.resumePdf) && <a className="pill pill-ghost" href={asset(profile.resumePdf)} download><DownloadIcon /> Resume</a>}
+          </div>
+        </div>
+        <div className="reach">
           {methods.filter(m => isSet(m.value)).map(({ label, value, href }) => (
             <div key={label} className="contact-method">
               <a href={href}><small>{label} <ArrowIcon /></small>{value}</a>
@@ -54,15 +64,32 @@ export default function Contact() {
             </a>
             {isSet(contact.linkedin) && <a className="pill pill-ghost" href={contact.linkedin} {...external}><LinkedInIcon /> LinkedIn</a>}
             {isSet(contact.github) && <a className="pill pill-ghost" href={contact.github} {...external}><GitHubIcon /> GitHub</a>}
-            {isSet(profile.resumePdf) && <a className="pill pill-ghost" href={asset(profile.resumePdf)} download><DownloadIcon /> Resume</a>}
           </div>
         </div>
       </div>
-      <div className="footer-bar">
-        <p>© {new Date().getFullYear()} {profile.name}</p>
-        {isSet(footer.note) && <p className="status"><i className="dot pulse" />{footer.note}</p>}
-        <a href="#top" className="to-top">Back to top ↑</a>
+      <div className="footer-links">
+        <div>
+          <h3>Work</h3>
+          <ul>{rooms.map(r => <li key={r.id}><a href={'#/' + r.id} onClick={go(() => onRoom(r))}>{r.nav}</a></li>)}</ul>
+        </div>
+        <div>
+          <h3>Navigate</h3>
+          <ul>
+            <li><a href="#top" onClick={go(() => onSection('top'))}>Home</a></li>
+            <li><a href={'#' + sections.story.id} onClick={go(() => onSection(sections.story.id))}>{sections.story.nav}</a></li>
+            <li><button onClick={onSkills} aria-haspopup="dialog">Skills</button></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Status</h3>
+          <ul>
+            <li>Open to roles</li>
+            <li>Vijayawada, India</li>
+            <li>Local time {time}</li>
+          </ul>
+        </div>
       </div>
+      <p className="copyright">© {new Date().getFullYear()} {profile.name}</p>
     </footer>
   )
 }

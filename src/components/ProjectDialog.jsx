@@ -6,11 +6,11 @@ import Artwork from './Artwork.jsx'
 function Preview({ project }) {
   const viewer = useRef(null)
   const [zoom, setZoom] = useState(false)
-  if (!project.image) return <Artwork project={project} detail />
+  if (!project.image) return <Artwork project={project} />
   return (
     <>
       <button className="preview-button" onClick={() => viewer.current.showModal()} aria-label={'Enlarge ' + project.title + ' preview'}>
-        <Artwork project={project} detail />
+        <Artwork project={project} />
         <span aria-hidden="true">⤢</span>
       </button>
       <dialog className="viewer" ref={viewer} aria-label={project.title + ' preview'}
@@ -21,7 +21,7 @@ function Preview({ project }) {
           <button className="circle viewer-close" aria-label="Close preview" onClick={() => viewer.current.close()}>×</button>
         </div>
         <div className={'image-pan' + (zoom ? ' zoom' : '')}>
-          <Artwork project={project} detail />
+          <Artwork project={project} />
         </div>
       </dialog>
     </>

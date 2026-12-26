@@ -22,14 +22,14 @@
     <meta name="twitter:image" content="%OG_IMAGE%" />
 
     <script>
-      // Mark JS as available (for entrance animations) and restore the visitor's palette before paint.
-      document.documentElement.classList.add('js')
+      // Restore the choice before the first paint, including the original light mode.
       try {
-        var p = localStorage.getItem('palette')
-        if (p) document.documentElement.setAttribute('data-palette', p)
-      } catch (e) {}
+        const saved = localStorage.getItem('palette')
+        if (saved) document.documentElement.dataset.palette = saved
+        else if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.palette = 'ivory'
+      } catch {}
     </script>
-    <link rel="preload" href="./fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/onest.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./photo/saketh.webp" as="image" />
   </head>
   <body>

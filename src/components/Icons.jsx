@@ -44,3 +44,15 @@ export const PlaybackIcon = ({ paused }) => (
     <path d={paused ? 'M3 1L15 8L3 15Z' : 'M3 2H6V14H3ZM10 2H13V14H10Z'} />
   </svg>
 )
+
+export const RightIcon = (p) => (
+  <svg {...base} {...p}><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+)
+
+export const CheckIcon = (p) => (
+  <svg {...base} strokeWidth="3" {...p}><path d="m6 12.5 4 4 8-9" /></svg>
+)
+
+export const ClockIcon = (p) => (
+  <svg {...base} {...p}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+)
