@@ -10,7 +10,6 @@ const paths = {
   churn: 'M12 8v3M8 21l4-10 4 10M9.5 17h5M8 5a5 5 0 0 0 0 7M16 5a5 5 0 0 1 0 7M5 2a9 9 0 0 0 0 13M19 2a9 9 0 0 1 0 13',
   credit: 'M3 6a9 3 0 0 0 18 0 9 3 0 0 0-18 0v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0',
   delivery: 'M5 17H2V5h12v12H9M14 9h4l4 5v3h-2M14 17h2M9 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0M20 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
-  netrunner: 'M2 4h20v14H2zM12 18v3M8 21h8M8 9l-2 2 2 2M16 9l2 2-2 2M13 8l-2 6',
 }
 
 function Mark({ name }) {

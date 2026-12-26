@@ -196,29 +196,6 @@ export const projects = [
     live: '',
     image: '',
   },
-  {
-    title: 'NETRUNNER',
-    id: 'netrunner',
-    brief: '12 web security checks based on OWASP guidance.',
-    subtitle: 'Web security',
-    color: '#334155',
-    cover: 5,
-    summary: 'NETRUNNER helps developers review potential security issues in their web applications. It runs 12 checks based on OWASP guidance in the background.',
-    problem: 'Developers need a way to decide which potential issues merit manual review first.',
-    flow: [
-      ['PHP application', 'Start a review of an authorised web application.'],
-      ['Background processing', 'Organise the results of 12 OWASP-aligned checks.'],
-      ['Review', 'Display confidence scores alongside findings for manual verification.'],
-    ],
-    details: [
-      ['Solution', 'Each finding includes a confidence score based on the evidence behind it.'],
-      ['Outcome', 'Developers can prioritise the findings that need manual verification.'],
-    ],
-    stack: ['PHP 8', 'MySQL'],
-    github: '',
-    live: '',
-    image: '',
-  },
 ]
 
 // Shown on the ability card.
