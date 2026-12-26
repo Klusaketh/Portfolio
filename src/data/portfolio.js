@@ -104,6 +104,7 @@ export const rooms = [
 export const projects = [
   {
     title: 'LuminaLearn AI',
+    brief: 'A coding tutor that guides students with questions and lets them run Python.',
     room: 'ai-products',
     subtitle: 'Adaptive learning',
     color: '#ff7a1a',
@@ -127,6 +128,7 @@ export const projects = [
   },
   {
     title: 'PrepWise AI',
+    brief: 'Mock interviews with feedback on spoken or typed answers.',
     room: 'ai-products',
     subtitle: 'Interview practice',
     color: '#e11d2e',
@@ -150,6 +152,7 @@ export const projects = [
   },
   {
     title: 'RIDO',
+    brief: 'Checks vehicle availability and prevents overlapping rental bookings.',
     room: 'full-stack',
     subtitle: 'Vehicle rental management',
     color: '#4f46e5',
@@ -172,6 +175,7 @@ export const projects = [
   },
   {
     title: 'Credit Pre-Screening Engine',
+    brief: 'Prioritises loan applications using credit scores and repayment capacity.',
     room: 'machine-learning',
     subtitle: 'Loan application review',
     color: '#2f6b4f',
@@ -194,6 +198,7 @@ export const projects = [
   },
   {
     title: 'Telecom Churn & Threshold Optimization',
+    brief: 'A 0.43 cutoff lowered estimated costs by $1,800 on the test set.',
     room: 'machine-learning',
     subtitle: 'Customer retention',
     color: '#4f9be8',
@@ -217,6 +222,7 @@ export const projects = [
   },
   {
     title: 'Quick-Commerce Delivery Intelligence',
+    brief: 'A dashboard for comparing delivery predictions across orders.',
     room: 'hackathon',
     subtitle: 'Hack Horizon · Delivery operations',
     color: '#c2410c',

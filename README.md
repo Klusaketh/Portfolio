@@ -28,6 +28,7 @@ Edit `src/data/portfolio.js` for profile details, links, doors, projects, skills
 ## Interaction checks
 
 - Pull the lamp cord down, click it, or press Enter on it. Each switches between light and dark, and the choice persists when storage is available. On small screens the menu has the same switch.
+- Use View All Projects to browse the full list. Opening a case study and closing it should return to the same project.
 - Hover a door to see what is inside, then click to walk through. "Back to the doors" returns to the same door. Check the browser's back and forward buttons too.
 - Check that cards in a room stack while scrolling, including cards taller than the screen.
 - Open a case study and the ability card. Close each with Escape, the close button or the backdrop.

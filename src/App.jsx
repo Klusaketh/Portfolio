@@ -10,6 +10,7 @@ import Story from './components/Story.jsx'
 import Contact from './components/Contact.jsx'
 import Room from './components/Room.jsx'
 import AbilityCard from './components/AbilityCard.jsx'
+import ProjectIndex from './components/ProjectIndex.jsx'
 import ProjectDialog from './components/ProjectDialog.jsx'
 import ToTop from './components/ToTop.jsx'
 
@@ -25,6 +26,7 @@ export default function App() {
   // section: where to land on the home page. from: the room we just left, so its door can close behind us.
   const [view, setView] = useState(() => ({ room: readRoom(), section: null, from: null }))
   const [detail, setDetail] = useState(null)
+  const [indexOpen, setIndexOpen] = useState(false)
   const [card, setCard] = useState(false)
   const curtain = useRef(null)
   const busy = useRef(false)
@@ -44,6 +46,7 @@ export default function App() {
     try {
       setDetail(null)
       setCard(false)
+      setIndexOpen(false)
       if (!covered) await fade(1)
       if (url) history.pushState(null, '', url)
       setView(next)
@@ -73,9 +76,10 @@ export default function App() {
     function sync() {
       const room = readRoom()
       const before = current.current.room
-      if (room?.id === before?.id) return
       setDetail(null)
       setCard(false)
+      setIndexOpen(false)
+      if (room?.id === before?.id) return
       setView({ room, section: room ? null : location.hash.slice(1) || sections.work.id, from: null })
     }
     window.addEventListener('popstate', sync)
@@ -111,7 +115,7 @@ export default function App() {
             onBack={() => goSection(sections.work.id)} onRoom={goRoom} />
         ) : (
           <>
-            <Hero reduced={reduced} onSection={goSection} onSkills={() => setCard(true)} />
+            <Hero onProjects={() => setIndexOpen(true)} reduced={reduced} onSection={goSection} onSkills={() => setCard(true)} />
             <Doors reduced={reduced} from={view.from} fade={fade} onEnter={room => goRoom(room, { covered: true })} />
             <Story />
           </>
@@ -121,6 +125,7 @@ export default function App() {
       <ToTop />
       <div className="curtain" ref={curtain} aria-hidden="true" />
       {card && <AbilityCard reduced={reduced} onClose={() => setCard(false)} />}
+      {indexOpen && <ProjectIndex onOpen={openProject} onClose={() => setIndexOpen(false)} />}
       {detail && <ProjectDialog {...detail} still={reduced} onClose={() => setDetail(null)} />}
     </>
   )
