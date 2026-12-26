@@ -24,7 +24,7 @@ export const profile = {
   headline: 'Aspiring AI/ML Engineer | B.Tech CSE, KL University',
   // Your photo with the background removed. While this is a placeholder, public/me.svg is shown instead.
   photo: 'photo/saketh.webp',
-  // Same photo in colour, same size and crop. It shows through where the visitor moves the pointer.
+  // Separate image for the skills card. The hero always uses the monochrome portrait.
   photoColor: 'photo/saketh-color.webp',
   resumePdf: 'resume/Saketh-Resume.pdf',
   timeZone: 'Asia/Kolkata',

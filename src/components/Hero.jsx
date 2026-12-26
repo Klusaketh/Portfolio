@@ -25,7 +25,7 @@ export default function Hero({ reduced, onSection, onSkills, onProjects }) {
         </div>
       </div>
       <div className="hero-figure">
-        <Portrait reduced={reduced} />
+        <Portrait />
         <button className="ability-btn" aria-haspopup="dialog" onClick={onSkills}>My ability card</button>
       </div>
       <div className="hero-strip">

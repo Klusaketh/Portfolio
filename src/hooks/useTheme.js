@@ -1,24 +1,29 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 
-const chrome = { light: '#f3ebdd', dark: '#18222a' }
+export const themes = ['midnight', 'ember', 'redline', 'meadow', 'viridia', 'ivory']
 
-export function useTheme() {
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
+export function useTheme(reduced) {
+  const root = document.documentElement
+  const [theme, setTheme] = useState(() =>
+    themes.includes(root.dataset.palette) ? root.dataset.palette : themes[0]
+  )
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', chrome[theme])
-  }, [theme])
+  useLayoutEffect(() => {
+    root.dataset.palette = theme
+    document.querySelector('meta[name="theme-color"]').content =
+      getComputedStyle(root).getPropertyValue('--chrome').trim()
+  }, [root, theme])
 
-  const toggle = useCallback(() => setTheme(current => {
-    const next = current === 'dark' ? 'light' : 'dark'
-    try {
-      localStorage.setItem('theme', next)
-    } catch {
-      /* storage blocked: still works for this visit */
+  function choose(name) {
+    if (!themes.includes(name) || name === theme) return
+    function apply() {
+      flushSync(() => setTheme(name))
+      try { localStorage.setItem('palette', name) } catch { /* Private browsing. */ }
     }
-    return next
-  }), [])
+    if (reduced || !document.startViewTransition) apply()
+    else document.startViewTransition(apply)
+  }
 
-  return [theme, toggle]
+  return [theme, choose]
 }

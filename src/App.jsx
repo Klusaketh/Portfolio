@@ -3,7 +3,6 @@ import { rooms, sections, site } from './data/portfolio.js'
 import { useTheme } from './hooks/useTheme.js'
 import { useReducedMotion } from './hooks/useReducedMotion.js'
 import Header from './components/Header.jsx'
-import PullCord from './components/PullCord.jsx'
 import Hero from './components/Hero.jsx'
 import Doors from './components/Doors.jsx'
 import Story from './components/Story.jsx'
@@ -21,8 +20,8 @@ function readRoom() {
 }
 
 export default function App() {
-  const [theme, toggleTheme] = useTheme()
   const reduced = useReducedMotion()
+  const [theme, chooseTheme] = useTheme(reduced)
   // section: where to land on the home page. from: the room we just left, so its door can close behind us.
   const [view, setView] = useState(() => ({ room: readRoom(), section: null, from: null }))
   const [detail, setDetail] = useState(null)
@@ -106,9 +105,8 @@ export default function App() {
         e.preventDefault()
         document.getElementById('main').focus()
       }}>Skip to content</a>
-      <Header room={view.room} theme={theme} onTheme={toggleTheme}
+      <Header room={view.room} theme={theme} onTheme={chooseTheme}
         onRoom={goRoom} onSection={goSection} onSkills={() => setCard(true)} />
-      <PullCord theme={theme} onPull={toggleTheme} reduced={reduced} />
       <main id="main" tabIndex={-1}>
         {view.room ? (
           <Room key={view.room.id} room={view.room} reduced={reduced} onOpen={openProject}

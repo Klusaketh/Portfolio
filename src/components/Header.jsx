@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { profile, rooms, sections } from '../data/portfolio.js'
 import { useLocalTime } from '../hooks/useLocalTime.js'
 import { useScrollFrame } from '../hooks/useScrollFrame.js'
+import ThemePicker from './ThemePicker.jsx'
 
 const onPage = ['top', sections.work.id, sections.story.id, sections.contact.id]
 
@@ -65,10 +66,10 @@ export default function Header({ room, theme, onTheme, onRoom, onSection, onSkil
           <li><button onClick={() => { setOpen(false); onSkills() }} aria-haspopup="dialog">Skills</button></li>
           {section(sections.story.id, sections.story.nav)}
           {section(sections.contact.id, sections.contact.nav)}
-          <li className="menu-theme"><button onClick={onTheme}>{theme === 'dark' ? 'Lights on' : 'Lights off'}</button></li>
         </ul>
       </nav>
       <p className="clock-chip"><span>My time</span> <b>{time}</b> <span className="clock-date">{date}</span></p>
+      <ThemePicker theme={theme} onTheme={onTheme} closeMenu={() => setOpen(false)} />
       <button ref={button} className="menu-btn" aria-label={open ? 'Close menu' : 'Open menu'}
         aria-controls="menu" aria-expanded={open} onClick={() => setOpen(!open)}><i /><i /></button>
     </header>

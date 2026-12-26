@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-palette="midnight">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>%SITE_TITLE%</title>
     <meta name="description" content="%SITE_DESCRIPTION%" />
-    <meta name="theme-color" content="#f3ebdd" />
+    <meta name="theme-color" content="#0e1524" />
     <link rel="canonical" href="%SITE_URL%" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
@@ -22,10 +22,12 @@
     <meta name="twitter:image" content="%OG_IMAGE%" />
 
     <script>
-      // Restore the visitor's light or dark choice before the first paint.
+      // Restore the choice before the first paint, including the original light mode.
       try {
-        if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark')
-      } catch (e) {}
+        const saved = localStorage.getItem('palette')
+        if (saved) document.documentElement.dataset.palette = saved
+        else if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.palette = 'ivory'
+      } catch {}
     </script>
     <link rel="preload" href="./fonts/onest.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./photo/saketh.webp" as="image" />
