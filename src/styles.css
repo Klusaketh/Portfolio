@@ -187,7 +187,7 @@ html { scroll-padding-bottom: var(--dock-space); }
 }
 .dock-track > * { padding-inline: clamp(9px, 1.1vw, 17px); }
 .dock :focus-visible { outline-offset: -3px; }
-@media (hover:hover) { .dock a:hover, .dock button:hover { background: var(--line); } }
+@media (hover:hover) { .dock a:not([aria-current]):hover, .dock button:hover { background: var(--line); } }
 .dock [aria-current] { background: var(--accent); color: var(--accent-ink); }
 .dock .dock-more[hidden] { display: none; }
 .dock .dock-more { min-width: 36px; }
